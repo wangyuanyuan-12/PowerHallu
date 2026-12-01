@@ -11,12 +11,12 @@ accompanying paper.
 
 ## What is in this repository
 
-| Directory | Content |
+| Path | Content |
 |---|---|
-| `data/powerhallu_full344.jsonl` | Full benchmark, 344 paired items (688 answers) |
-| `data/powerhallu_pilot50.jsonl` | 50-item pilot subset |
-| `data/PowerHallu_pilot50_review.md` | Human review notes for the pilot subset |
-| `code/` | Core probing, statistical-analysis, and figure scripts |
+| `powerhallu_full344.jsonl` | Full benchmark, 344 paired items (688 answers) |
+| `powerhallu_pilot50.jsonl` | 50-item pilot subset |
+| `PowerHallu_pilot50_review.md` | Human review notes for the pilot subset |
+| `*.py` (repository root) | Probing, statistical-analysis, and figure scripts |
 | `results/` | Result JSON files backing every number reported in the paper |
 
 ## Dataset format
@@ -73,9 +73,9 @@ All experiments are leakage-free: a pair (correct + hallucinated answer) is alwa
 2. Place the model checkpoints locally and update the model paths in the scripts (Qwen2.5-7B, Llama-3-8B,
    Mistral-7B, InternLM2-7B, DeepSeek-7B). Cached hidden states are not redistributed due to size; scripts
    regenerate them from the dataset.
-3. Run `code/delta_probe.py` for the main paired-difference probe, `code/cross_model_probe_v2.py` for the
+3. Run `delta_probe.py` for the main paired-difference probe, `cross_model_probe_v2.py` for the
    five-model audit, and the `e1_*` / `e4_*` scripts for the nested-layer and length-audit analyses.
-4. Result JSONs in `results/` reproduce the numbers in the paper; `code/plot_paper_figs.py` regenerates the
+4. Result JSONs in `results/` reproduce the numbers in the paper; `plot_paper_figs.py` regenerates the
    figures.
 
 ### Headline results
@@ -86,7 +86,7 @@ All experiments are leakage-free: a pair (correct + hallucinated answer) is alwa
 - Direction reusability: cosine **0.872** after domain fine-tuning; no reliable cross-architecture transfer.
 
 **Scope note.** The 0.928 figure is a *paired hallucination contrast* result under the offline audit setting.
-It is not a single-answer hallucination detector. A single-answer variant (`code/qchp_eval.py`) gains only
+It is not a single-answer hallucination detector. A single-answer variant (`qchp_eval.py`) gains only
 0.002 over the absolute-state probe.
 
 
