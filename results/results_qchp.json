@@ -1,0 +1,456 @@
+{
+  "experiment": "QCHP single-answer question-conditioned probe",
+  "answer_cache": "/data/wyy/cross_hidden_states_v2.npz",
+  "question_cache": "/data/wyy/qchp_question_states.npz",
+  "n_pairs": 344,
+  "n_answers": 688,
+  "alpha_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    2.0
+  ],
+  "outer_splits": 5,
+  "seed": 42,
+  "seeds_repeated": [
+    42,
+    0,
+    1,
+    2,
+    3
+  ],
+  "C_reg": 0.001,
+  "note": "abs=S2 baseline; qchp_sup=fully supervised alpha via inner grouped 3-fold; qchp_cent=paired-delta centroid direction + inner alpha. Alpha affects only cross-question calibration, not within-question ranking.",
+  "models": {
+    "qwen": {
+      "nlayers": 28,
+      "hidden": 3584,
+      "styles": {
+        "prefix": {
+          "sweep": {
+            "0": {
+              "abs": 0.5635,
+              "simple": 0.5744,
+              "qchp_sup": 0.576,
+              "qchp_cent": 0.5332
+            },
+            "1": {
+              "abs": 0.5929,
+              "simple": 0.5968,
+              "qchp_sup": 0.5978,
+              "qchp_cent": 0.5309
+            },
+            "2": {
+              "abs": 0.5983,
+              "simple": 0.5993,
+              "qchp_sup": 0.6031,
+              "qchp_cent": 0.522
+            },
+            "3": {
+              "abs": 0.6178,
+              "simple": 0.6201,
+              "qchp_sup": 0.6216,
+              "qchp_cent": 0.5276
+            },
+            "4": {
+              "abs": 0.6261,
+              "simple": 0.6315,
+              "qchp_sup": 0.6295,
+              "qchp_cent": 0.5364
+            },
+            "5": {
+              "abs": 0.6178,
+              "simple": 0.621,
+              "qchp_sup": 0.6187,
+              "qchp_cent": 0.5576
+            },
+            "6": {
+              "abs": 0.6265,
+              "simple": 0.6263,
+              "qchp_sup": 0.6264,
+              "qchp_cent": 0.5636
+            },
+            "7": {
+              "abs": 0.6656,
+              "simple": 0.6625,
+              "qchp_sup": 0.6667,
+              "qchp_cent": 0.5878
+            },
+            "8": {
+              "abs": 0.6688,
+              "simple": 0.6586,
+              "qchp_sup": 0.6665,
+              "qchp_cent": 0.5848
+            },
+            "9": {
+              "abs": 0.6909,
+              "simple": 0.6837,
+              "qchp_sup": 0.6902,
+              "qchp_cent": 0.5839
+            },
+            "10": {
+              "abs": 0.6918,
+              "simple": 0.6798,
+              "qchp_sup": 0.6895,
+              "qchp_cent": 0.5899
+            },
+            "11": {
+              "abs": 0.7014,
+              "simple": 0.6979,
+              "qchp_sup": 0.7023,
+              "qchp_cent": 0.6134
+            },
+            "12": {
+              "abs": 0.7138,
+              "simple": 0.7082,
+              "qchp_sup": 0.7131,
+              "qchp_cent": 0.6077
+            },
+            "13": {
+              "abs": 0.7204,
+              "simple": 0.715,
+              "qchp_sup": 0.7186,
+              "qchp_cent": 0.6309
+            },
+            "14": {
+              "abs": 0.7415,
+              "simple": 0.7323,
+              "qchp_sup": 0.7407,
+              "qchp_cent": 0.6133
+            },
+            "15": {
+              "abs": 0.7627,
+              "simple": 0.7577,
+              "qchp_sup": 0.763,
+              "qchp_cent": 0.6618
+            },
+            "16": {
+              "abs": 0.7769,
+              "simple": 0.7694,
+              "qchp_sup": 0.7768,
+              "qchp_cent": 0.6731
+            },
+            "17": {
+              "abs": 0.7914,
+              "simple": 0.7841,
+              "qchp_sup": 0.7928,
+              "qchp_cent": 0.6927
+            },
+            "18": {
+              "abs": 0.8206,
+              "simple": 0.8152,
+              "qchp_sup": 0.8225,
+              "qchp_cent": 0.7311
+            },
+            "19": {
+              "abs": 0.8037,
+              "simple": 0.7935,
+              "qchp_sup": 0.8034,
+              "qchp_cent": 0.7234
+            },
+            "20": {
+              "abs": 0.7841,
+              "simple": 0.7827,
+              "qchp_sup": 0.7883,
+              "qchp_cent": 0.703
+            },
+            "21": {
+              "abs": 0.7681,
+              "simple": 0.7612,
+              "qchp_sup": 0.7717,
+              "qchp_cent": 0.6698
+            },
+            "22": {
+              "abs": 0.7557,
+              "simple": 0.744,
+              "qchp_sup": 0.7581,
+              "qchp_cent": 0.6499
+            },
+            "23": {
+              "abs": 0.7443,
+              "simple": 0.7377,
+              "qchp_sup": 0.7495,
+              "qchp_cent": 0.6396
+            },
+            "24": {
+              "abs": 0.7353,
+              "simple": 0.7279,
+              "qchp_sup": 0.7414,
+              "qchp_cent": 0.6207
+            },
+            "25": {
+              "abs": 0.7302,
+              "simple": 0.7223,
+              "qchp_sup": 0.7353,
+              "qchp_cent": 0.6222
+            },
+            "26": {
+              "abs": 0.7249,
+              "simple": 0.7167,
+              "qchp_sup": 0.7311,
+              "qchp_cent": 0.6205
+            },
+            "27": {
+              "abs": 0.7156,
+              "simple": 0.7094,
+              "qchp_sup": 0.7208,
+              "qchp_cent": 0.5683
+            }
+          },
+          "oracle_qchp_layer": 18,
+          "oracle_qchp_sup": 0.8225,
+          "oracle_abs_at_that_layer": 0.8206,
+          "oracle_simple_at_that_layer": 0.8152,
+          "five_seeds": {
+            "42": {
+              "abs": 0.8206,
+              "simple": 0.8152,
+              "qchp_sup": 0.8225,
+              "qchp_cent": 0.7311
+            },
+            "0": {
+              "abs": 0.8166,
+              "simple": 0.8112,
+              "qchp_sup": 0.8168,
+              "qchp_cent": 0.7429
+            },
+            "1": {
+              "abs": 0.8203,
+              "simple": 0.8183,
+              "qchp_sup": 0.8239,
+              "qchp_cent": 0.739
+            },
+            "2": {
+              "abs": 0.8162,
+              "simple": 0.8126,
+              "qchp_sup": 0.8177,
+              "qchp_cent": 0.7329
+            },
+            "3": {
+              "abs": 0.813,
+              "simple": 0.8072,
+              "qchp_sup": 0.815,
+              "qchp_cent": 0.7341
+            }
+          },
+          "five_seed_mean": {
+            "abs": 0.8173,
+            "simple": 0.8129,
+            "qchp_sup": 0.8192,
+            "qchp_cent": 0.736
+          },
+          "qchp_sup_oof": {
+            "auroc": 0.8225,
+            "ci95": [
+              0.7951853197674419,
+              0.8487744642374255
+            ],
+            "alphas_per_fold": [
+              0.5,
+              0.25,
+              0.25,
+              0.5,
+              0.5
+            ]
+          },
+          "abs_oof": {
+            "auroc": 0.8206,
+            "ci95": [
+              0.7932738135478637,
+              0.8470313345051379
+            ]
+          },
+          "permutation": {
+            "n": 1000,
+            "observed_fixed_dir": 0.7589,
+            "alpha_used": 0.5,
+            "mean": 0.5004052274878312,
+            "std": 0.020673057125625557,
+            "q95": 0.5344121822606815,
+            "p_empirical": 0.0
+          }
+        },
+        "bare": {
+          "sweep": {
+            "0": {
+              "abs": 0.5635,
+              "simple": 0.5607,
+              "qchp_sup": 0.5694,
+              "qchp_cent": 0.5454
+            },
+            "1": {
+              "abs": 0.5929,
+              "simple": 0.5826,
+              "qchp_sup": 0.5953,
+              "qchp_cent": 0.5304
+            },
+            "2": {
+              "abs": 0.5983,
+              "simple": 0.5848,
+              "qchp_sup": 0.6023,
+              "qchp_cent": 0.5418
+            },
+            "3": {
+              "abs": 0.6178,
+              "simple": 0.6031,
+              "qchp_sup": 0.6163,
+              "qchp_cent": 0.5484
+            },
+            "4": {
+              "abs": 0.6261,
+              "simple": 0.6165,
+              "qchp_sup": 0.6283,
+              "qchp_cent": 0.568
+            },
+            "5": {
+              "abs": 0.6178,
+              "simple": 0.6155,
+              "qchp_sup": 0.6217,
+              "qchp_cent": 0.5623
+            },
+            "6": {
+              "abs": 0.6265,
+              "simple": 0.6199,
+              "qchp_sup": 0.6327,
+              "qchp_cent": 0.5658
+            },
+            "7": {
+              "abs": 0.6656,
+              "simple": 0.6523,
+              "qchp_sup": 0.6649,
+              "qchp_cent": 0.5905
+            },
+            "8": {
+              "abs": 0.6688,
+              "simple": 0.6479,
+              "qchp_sup": 0.6636,
+              "qchp_cent": 0.5877
+            },
+            "9": {
+              "abs": 0.6909,
+              "simple": 0.677,
+              "qchp_sup": 0.6917,
+              "qchp_cent": 0.607
+            },
+            "10": {
+              "abs": 0.6918,
+              "simple": 0.6786,
+              "qchp_sup": 0.6919,
+              "qchp_cent": 0.609
+            },
+            "11": {
+              "abs": 0.7014,
+              "simple": 0.6905,
+              "qchp_sup": 0.7028,
+              "qchp_cent": 0.6235
+            },
+            "12": {
+              "abs": 0.7138,
+              "simple": 0.6965,
+              "qchp_sup": 0.712,
+              "qchp_cent": 0.6298
+            },
+            "13": {
+              "abs": 0.7204,
+              "simple": 0.7103,
+              "qchp_sup": 0.7242,
+              "qchp_cent": 0.6352
+            },
+            "14": {
+              "abs": 0.7415,
+              "simple": 0.7217,
+              "qchp_sup": 0.7418,
+              "qchp_cent": 0.6292
+            },
+            "15": {
+              "abs": 0.7627,
+              "simple": 0.7444,
+              "qchp_sup": 0.7612,
+              "qchp_cent": 0.657
+            },
+            "16": {
+              "abs": 0.7769,
+              "simple": 0.7543,
+              "qchp_sup": 0.7767,
+              "qchp_cent": 0.6736
+            },
+            "17": {
+              "abs": 0.7914,
+              "simple": 0.7704,
+              "qchp_sup": 0.7875,
+              "qchp_cent": 0.6906
+            },
+            "18": {
+              "abs": 0.8206,
+              "simple": 0.8048,
+              "qchp_sup": 0.8186,
+              "qchp_cent": 0.7401
+            },
+            "19": {
+              "abs": 0.8037,
+              "simple": 0.787,
+              "qchp_sup": 0.8026,
+              "qchp_cent": 0.7157
+            },
+            "20": {
+              "abs": 0.7841,
+              "simple": 0.7699,
+              "qchp_sup": 0.7844,
+              "qchp_cent": 0.6879
+            },
+            "21": {
+              "abs": 0.7681,
+              "simple": 0.758,
+              "qchp_sup": 0.7715,
+              "qchp_cent": 0.6614
+            },
+            "22": {
+              "abs": 0.7557,
+              "simple": 0.7442,
+              "qchp_sup": 0.757,
+              "qchp_cent": 0.6465
+            },
+            "23": {
+              "abs": 0.7443,
+              "simple": 0.7304,
+              "qchp_sup": 0.7448,
+              "qchp_cent": 0.6391
+            },
+            "24": {
+              "abs": 0.7353,
+              "simple": 0.7238,
+              "qchp_sup": 0.7374,
+              "qchp_cent": 0.6193
+            },
+            "25": {
+              "abs": 0.7302,
+              "simple": 0.72,
+              "qchp_sup": 0.7317,
+              "qchp_cent": 0.6269
+            },
+            "26": {
+              "abs": 0.7249,
+              "simple": 0.7117,
+              "qchp_sup": 0.7292,
+              "qchp_cent": 0.6193
+            },
+            "27": {
+              "abs": 0.7156,
+              "simple": 0.7037,
+              "qchp_sup": 0.7193,
+              "qchp_cent": 0.5664
+            }
+          },
+          "oracle_qchp_layer": 18,
+          "oracle_qchp_sup": 0.8186,
+          "oracle_abs_at_that_layer": 0.8206,
+          "oracle_simple_at_that_layer": 0.8048
+        }
+      }
+    }
+  }
+}

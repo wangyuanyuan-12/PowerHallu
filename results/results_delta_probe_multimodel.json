@@ -1,0 +1,940 @@
+{
+  "method": "Delta-Probe (multi-model, publication-grade)",
+  "definition": "delta_i = h(hallu_i)-h(correct_i); fold-safe centroid direction; 5-seed 5-fold GroupKFold(by pair); bootstrap CI + permutation test",
+  "paper_basis": "The Hallucination Signal Is a Mean Shift (EMNLP 2026)",
+  "data": "powerhallu_full344.jsonl",
+  "n_pairs": 344,
+  "seeds": [
+    42,
+    0,
+    1,
+    7,
+    123
+  ],
+  "n_splits": 5,
+  "B_boot": 1000,
+  "B_perm": 1000,
+  "models": {
+    "qwen": {
+      "full_name": "Qwen2.5-7B",
+      "hidden_size": 3584,
+      "n_layers": 28,
+      "oracle_layer": 18,
+      "oracle_auroc_mean": 0.9278,
+      "oracle_auroc_std": 0.0009,
+      "layer_auroc": {
+        "0": {
+          "mean": 0.6626,
+          "std": 0.0039
+        },
+        "1": {
+          "mean": 0.6757,
+          "std": 0.0086
+        },
+        "2": {
+          "mean": 0.6806,
+          "std": 0.0068
+        },
+        "3": {
+          "mean": 0.6876,
+          "std": 0.0053
+        },
+        "4": {
+          "mean": 0.743,
+          "std": 0.0067
+        },
+        "5": {
+          "mean": 0.7389,
+          "std": 0.0049
+        },
+        "6": {
+          "mean": 0.7376,
+          "std": 0.0038
+        },
+        "7": {
+          "mean": 0.7607,
+          "std": 0.0035
+        },
+        "8": {
+          "mean": 0.7784,
+          "std": 0.0042
+        },
+        "9": {
+          "mean": 0.8066,
+          "std": 0.0049
+        },
+        "10": {
+          "mean": 0.8214,
+          "std": 0.0054
+        },
+        "11": {
+          "mean": 0.8343,
+          "std": 0.005
+        },
+        "12": {
+          "mean": 0.8505,
+          "std": 0.0038
+        },
+        "13": {
+          "mean": 0.8558,
+          "std": 0.0041
+        },
+        "14": {
+          "mean": 0.8627,
+          "std": 0.0012
+        },
+        "15": {
+          "mean": 0.8902,
+          "std": 0.0014
+        },
+        "16": {
+          "mean": 0.8998,
+          "std": 0.0021
+        },
+        "17": {
+          "mean": 0.913,
+          "std": 0.0009
+        },
+        "18": {
+          "mean": 0.9278,
+          "std": 0.0009
+        },
+        "19": {
+          "mean": 0.9246,
+          "std": 0.0004
+        },
+        "20": {
+          "mean": 0.9144,
+          "std": 0.0031
+        },
+        "21": {
+          "mean": 0.8882,
+          "std": 0.0028
+        },
+        "22": {
+          "mean": 0.8739,
+          "std": 0.0019
+        },
+        "23": {
+          "mean": 0.8728,
+          "std": 0.0016
+        },
+        "24": {
+          "mean": 0.8535,
+          "std": 0.0025
+        },
+        "25": {
+          "mean": 0.8543,
+          "std": 0.0024
+        },
+        "26": {
+          "mean": 0.8483,
+          "std": 0.0019
+        },
+        "27": {
+          "mean": 0.7748,
+          "std": 0.0031
+        }
+      },
+      "threeway_oracle": {
+        "delta_full": {
+          "mean": 0.9278,
+          "std": 0.0009
+        },
+        "delta_ms_removed": {
+          "mean": 0.509,
+          "std": 0.0309
+        }
+      },
+      "bootstrap_ci_oracle": {
+        "mean": 0.9366,
+        "ci_low": 0.9137,
+        "ci_high": 0.9583,
+        "B": 1000
+      },
+      "permutation_oracle": {
+        "observed": 0.9282,
+        "null_mean": 0.4998,
+        "null_std": 0.0412,
+        "p_value": 0.001,
+        "B": 1000
+      },
+      "per_type_oracle": {
+        "numeric": {
+          "n_pairs": 129,
+          "auroc_mean": 0.8899,
+          "effect_size": 9.9848
+        },
+        "terminology": {
+          "n_pairs": 59,
+          "auroc_mean": 0.9566,
+          "effect_size": 19.0833
+        },
+        "regulation": {
+          "n_pairs": 53,
+          "auroc_mean": 0.8354,
+          "effect_size": 12.6406
+        },
+        "entity": {
+          "n_pairs": 46,
+          "auroc_mean": 0.9412,
+          "effect_size": 15.6045
+        },
+        "causal": {
+          "n_pairs": 57,
+          "auroc_mean": 0.9967,
+          "effect_size": 22.8788
+        }
+      },
+      "runtime_s": 52.6
+    },
+    "llama": {
+      "full_name": "Llama-3.1-8B",
+      "hidden_size": 4096,
+      "n_layers": 32,
+      "oracle_layer": 11,
+      "oracle_auroc_mean": 0.6474,
+      "oracle_auroc_std": 0.017,
+      "layer_auroc": {
+        "0": {
+          "mean": 0.5829,
+          "std": 0.0131
+        },
+        "1": {
+          "mean": 0.595,
+          "std": 0.0109
+        },
+        "2": {
+          "mean": 0.6103,
+          "std": 0.0215
+        },
+        "3": {
+          "mean": 0.6172,
+          "std": 0.011
+        },
+        "4": {
+          "mean": 0.6179,
+          "std": 0.0133
+        },
+        "5": {
+          "mean": 0.6148,
+          "std": 0.0176
+        },
+        "6": {
+          "mean": 0.6194,
+          "std": 0.0128
+        },
+        "7": {
+          "mean": 0.6224,
+          "std": 0.0126
+        },
+        "8": {
+          "mean": 0.6222,
+          "std": 0.015
+        },
+        "9": {
+          "mean": 0.6365,
+          "std": 0.0143
+        },
+        "10": {
+          "mean": 0.6302,
+          "std": 0.0173
+        },
+        "11": {
+          "mean": 0.6474,
+          "std": 0.017
+        },
+        "12": {
+          "mean": 0.625,
+          "std": 0.011
+        },
+        "13": {
+          "mean": 0.6254,
+          "std": 0.0116
+        },
+        "14": {
+          "mean": 0.6189,
+          "std": 0.0105
+        },
+        "15": {
+          "mean": 0.5975,
+          "std": 0.0079
+        },
+        "16": {
+          "mean": 0.5912,
+          "std": 0.0135
+        },
+        "17": {
+          "mean": 0.5827,
+          "std": 0.0108
+        },
+        "18": {
+          "mean": 0.5753,
+          "std": 0.009
+        },
+        "19": {
+          "mean": 0.5734,
+          "std": 0.0135
+        },
+        "20": {
+          "mean": 0.5671,
+          "std": 0.0117
+        },
+        "21": {
+          "mean": 0.5669,
+          "std": 0.0131
+        },
+        "22": {
+          "mean": 0.5751,
+          "std": 0.0103
+        },
+        "23": {
+          "mean": 0.5777,
+          "std": 0.0124
+        },
+        "24": {
+          "mean": 0.5851,
+          "std": 0.012
+        },
+        "25": {
+          "mean": 0.5866,
+          "std": 0.018
+        },
+        "26": {
+          "mean": 0.5824,
+          "std": 0.0174
+        },
+        "27": {
+          "mean": 0.5871,
+          "std": 0.0153
+        },
+        "28": {
+          "mean": 0.5814,
+          "std": 0.0114
+        },
+        "29": {
+          "mean": 0.5794,
+          "std": 0.0113
+        },
+        "30": {
+          "mean": 0.5814,
+          "std": 0.009
+        },
+        "31": {
+          "mean": 0.5955,
+          "std": 0.0095
+        }
+      },
+      "threeway_oracle": {
+        "delta_full": {
+          "mean": 0.6474,
+          "std": 0.017
+        },
+        "delta_ms_removed": {
+          "mean": 0.4945,
+          "std": 0.0126
+        }
+      },
+      "bootstrap_ci_oracle": {
+        "mean": 0.7329,
+        "ci_low": 0.6805,
+        "ci_high": 0.7843,
+        "B": 1000
+      },
+      "permutation_oracle": {
+        "observed": 0.6563,
+        "null_mean": 0.4996,
+        "null_std": 0.0416,
+        "p_value": 0.001,
+        "B": 1000
+      },
+      "per_type_oracle": {
+        "numeric": {
+          "n_pairs": 129,
+          "auroc_mean": 0.6457,
+          "effect_size": 7.6335
+        },
+        "terminology": {
+          "n_pairs": 59,
+          "auroc_mean": 0.5066,
+          "effect_size": 8.5719
+        },
+        "regulation": {
+          "n_pairs": 53,
+          "auroc_mean": 0.559,
+          "effect_size": 8.7279
+        },
+        "entity": {
+          "n_pairs": 46,
+          "auroc_mean": 0.5549,
+          "effect_size": 9.7971
+        },
+        "causal": {
+          "n_pairs": 57,
+          "auroc_mean": 0.7795,
+          "effect_size": 10.9094
+        }
+      },
+      "runtime_s": 55.1
+    },
+    "mistral": {
+      "full_name": "Mistral-7B-v0.1",
+      "hidden_size": 4096,
+      "n_layers": 32,
+      "oracle_layer": 14,
+      "oracle_auroc_mean": 0.8473,
+      "oracle_auroc_std": 0.0017,
+      "layer_auroc": {
+        "0": {
+          "mean": 0.6488,
+          "std": 0.0058
+        },
+        "1": {
+          "mean": 0.6699,
+          "std": 0.0045
+        },
+        "2": {
+          "mean": 0.6705,
+          "std": 0.004
+        },
+        "3": {
+          "mean": 0.7096,
+          "std": 0.004
+        },
+        "4": {
+          "mean": 0.7418,
+          "std": 0.0019
+        },
+        "5": {
+          "mean": 0.7357,
+          "std": 0.0045
+        },
+        "6": {
+          "mean": 0.744,
+          "std": 0.0061
+        },
+        "7": {
+          "mean": 0.7565,
+          "std": 0.0052
+        },
+        "8": {
+          "mean": 0.7786,
+          "std": 0.0048
+        },
+        "9": {
+          "mean": 0.7994,
+          "std": 0.0067
+        },
+        "10": {
+          "mean": 0.8262,
+          "std": 0.0028
+        },
+        "11": {
+          "mean": 0.8282,
+          "std": 0.0009
+        },
+        "12": {
+          "mean": 0.8286,
+          "std": 0.003
+        },
+        "13": {
+          "mean": 0.8388,
+          "std": 0.0023
+        },
+        "14": {
+          "mean": 0.8473,
+          "std": 0.0017
+        },
+        "15": {
+          "mean": 0.8386,
+          "std": 0.0023
+        },
+        "16": {
+          "mean": 0.8401,
+          "std": 0.0042
+        },
+        "17": {
+          "mean": 0.8114,
+          "std": 0.0029
+        },
+        "18": {
+          "mean": 0.8111,
+          "std": 0.0039
+        },
+        "19": {
+          "mean": 0.802,
+          "std": 0.0029
+        },
+        "20": {
+          "mean": 0.7937,
+          "std": 0.003
+        },
+        "21": {
+          "mean": 0.7899,
+          "std": 0.0034
+        },
+        "22": {
+          "mean": 0.7907,
+          "std": 0.0047
+        },
+        "23": {
+          "mean": 0.7921,
+          "std": 0.0042
+        },
+        "24": {
+          "mean": 0.7953,
+          "std": 0.0043
+        },
+        "25": {
+          "mean": 0.7995,
+          "std": 0.0045
+        },
+        "26": {
+          "mean": 0.7973,
+          "std": 0.004
+        },
+        "27": {
+          "mean": 0.7977,
+          "std": 0.0037
+        },
+        "28": {
+          "mean": 0.7844,
+          "std": 0.0053
+        },
+        "29": {
+          "mean": 0.7818,
+          "std": 0.0069
+        },
+        "30": {
+          "mean": 0.7871,
+          "std": 0.0059
+        },
+        "31": {
+          "mean": 0.7732,
+          "std": 0.0056
+        }
+      },
+      "threeway_oracle": {
+        "delta_full": {
+          "mean": 0.8473,
+          "std": 0.0017
+        },
+        "delta_ms_removed": {
+          "mean": 0.4794,
+          "std": 0.0274
+        }
+      },
+      "bootstrap_ci_oracle": {
+        "mean": 0.8812,
+        "ci_low": 0.844,
+        "ci_high": 0.9102,
+        "B": 1000
+      },
+      "permutation_oracle": {
+        "observed": 0.8451,
+        "null_mean": 0.4995,
+        "null_std": 0.0417,
+        "p_value": 0.001,
+        "B": 1000
+      },
+      "per_type_oracle": {
+        "numeric": {
+          "n_pairs": 129,
+          "auroc_mean": 0.79,
+          "effect_size": 7.5563
+        },
+        "terminology": {
+          "n_pairs": 59,
+          "auroc_mean": 0.6888,
+          "effect_size": 9.6156
+        },
+        "regulation": {
+          "n_pairs": 53,
+          "auroc_mean": 0.8892,
+          "effect_size": 14.198
+        },
+        "entity": {
+          "n_pairs": 46,
+          "auroc_mean": 0.8185,
+          "effect_size": 11.6581
+        },
+        "causal": {
+          "n_pairs": 57,
+          "auroc_mean": 0.9622,
+          "effect_size": 17.7449
+        }
+      },
+      "runtime_s": 56.6
+    },
+    "internlm2": {
+      "full_name": "InternLM2-7B",
+      "hidden_size": 4096,
+      "n_layers": 32,
+      "oracle_layer": 11,
+      "oracle_auroc_mean": 0.6057,
+      "oracle_auroc_std": 0.014,
+      "layer_auroc": {
+        "0": {
+          "mean": 0.5274,
+          "std": 0.0219
+        },
+        "1": {
+          "mean": 0.4802,
+          "std": 0.0171
+        },
+        "2": {
+          "mean": 0.4826,
+          "std": 0.0236
+        },
+        "3": {
+          "mean": 0.4728,
+          "std": 0.0201
+        },
+        "4": {
+          "mean": 0.5365,
+          "std": 0.0237
+        },
+        "5": {
+          "mean": 0.5424,
+          "std": 0.0226
+        },
+        "6": {
+          "mean": 0.5319,
+          "std": 0.0214
+        },
+        "7": {
+          "mean": 0.5351,
+          "std": 0.0197
+        },
+        "8": {
+          "mean": 0.5475,
+          "std": 0.0163
+        },
+        "9": {
+          "mean": 0.5758,
+          "std": 0.0198
+        },
+        "10": {
+          "mean": 0.5887,
+          "std": 0.018
+        },
+        "11": {
+          "mean": 0.6057,
+          "std": 0.014
+        },
+        "12": {
+          "mean": 0.5872,
+          "std": 0.019
+        },
+        "13": {
+          "mean": 0.5735,
+          "std": 0.0156
+        },
+        "14": {
+          "mean": 0.5745,
+          "std": 0.0124
+        },
+        "15": {
+          "mean": 0.5659,
+          "std": 0.0113
+        },
+        "16": {
+          "mean": 0.5527,
+          "std": 0.018
+        },
+        "17": {
+          "mean": 0.5482,
+          "std": 0.0158
+        },
+        "18": {
+          "mean": 0.5467,
+          "std": 0.0132
+        },
+        "19": {
+          "mean": 0.5618,
+          "std": 0.0066
+        },
+        "20": {
+          "mean": 0.5482,
+          "std": 0.0088
+        },
+        "21": {
+          "mean": 0.5418,
+          "std": 0.0109
+        },
+        "22": {
+          "mean": 0.538,
+          "std": 0.0108
+        },
+        "23": {
+          "mean": 0.54,
+          "std": 0.0057
+        },
+        "24": {
+          "mean": 0.5423,
+          "std": 0.0146
+        },
+        "25": {
+          "mean": 0.5448,
+          "std": 0.0159
+        },
+        "26": {
+          "mean": 0.5456,
+          "std": 0.0163
+        },
+        "27": {
+          "mean": 0.5393,
+          "std": 0.0123
+        },
+        "28": {
+          "mean": 0.5402,
+          "std": 0.0104
+        },
+        "29": {
+          "mean": 0.5387,
+          "std": 0.0176
+        },
+        "30": {
+          "mean": 0.5283,
+          "std": 0.0133
+        },
+        "31": {
+          "mean": 0.4971,
+          "std": 0.0136
+        }
+      },
+      "threeway_oracle": {
+        "delta_full": {
+          "mean": 0.6057,
+          "std": 0.014
+        },
+        "delta_ms_removed": {
+          "mean": 0.5012,
+          "std": 0.0167
+        }
+      },
+      "bootstrap_ci_oracle": {
+        "mean": 0.6386,
+        "ci_low": 0.567,
+        "ci_high": 0.7145,
+        "B": 1000
+      },
+      "permutation_oracle": {
+        "observed": 0.6035,
+        "null_mean": 0.5008,
+        "null_std": 0.034,
+        "p_value": 0.003,
+        "B": 1000
+      },
+      "per_type_oracle": {
+        "numeric": {
+          "n_pairs": 129,
+          "auroc_mean": 0.5472,
+          "effect_size": 5.6546
+        },
+        "terminology": {
+          "n_pairs": 59,
+          "auroc_mean": 0.4619,
+          "effect_size": 7.8236
+        },
+        "regulation": {
+          "n_pairs": 53,
+          "auroc_mean": 0.587,
+          "effect_size": 9.5691
+        },
+        "entity": {
+          "n_pairs": 46,
+          "auroc_mean": 0.5301,
+          "effect_size": 9.2562
+        },
+        "causal": {
+          "n_pairs": 57,
+          "auroc_mean": 0.619,
+          "effect_size": 9.4069
+        }
+      },
+      "runtime_s": 56.1
+    },
+    "deepseek": {
+      "full_name": "DeepSeek-LLM-7B",
+      "hidden_size": 4096,
+      "n_layers": 30,
+      "oracle_layer": 15,
+      "oracle_auroc_mean": 0.8595,
+      "oracle_auroc_std": 0.0012,
+      "layer_auroc": {
+        "0": {
+          "mean": 0.5848,
+          "std": 0.0162
+        },
+        "1": {
+          "mean": 0.6628,
+          "std": 0.0078
+        },
+        "2": {
+          "mean": 0.6841,
+          "std": 0.0055
+        },
+        "3": {
+          "mean": 0.6924,
+          "std": 0.0052
+        },
+        "4": {
+          "mean": 0.7042,
+          "std": 0.0046
+        },
+        "5": {
+          "mean": 0.7428,
+          "std": 0.0034
+        },
+        "6": {
+          "mean": 0.7523,
+          "std": 0.0054
+        },
+        "7": {
+          "mean": 0.7706,
+          "std": 0.0052
+        },
+        "8": {
+          "mean": 0.8082,
+          "std": 0.0016
+        },
+        "9": {
+          "mean": 0.8178,
+          "std": 0.0018
+        },
+        "10": {
+          "mean": 0.832,
+          "std": 0.0035
+        },
+        "11": {
+          "mean": 0.8406,
+          "std": 0.0034
+        },
+        "12": {
+          "mean": 0.8478,
+          "std": 0.004
+        },
+        "13": {
+          "mean": 0.8538,
+          "std": 0.0046
+        },
+        "14": {
+          "mean": 0.8589,
+          "std": 0.003
+        },
+        "15": {
+          "mean": 0.8595,
+          "std": 0.0012
+        },
+        "16": {
+          "mean": 0.8559,
+          "std": 0.0023
+        },
+        "17": {
+          "mean": 0.8562,
+          "std": 0.0034
+        },
+        "18": {
+          "mean": 0.8423,
+          "std": 0.0024
+        },
+        "19": {
+          "mean": 0.8306,
+          "std": 0.0022
+        },
+        "20": {
+          "mean": 0.8223,
+          "std": 0.0052
+        },
+        "21": {
+          "mean": 0.8152,
+          "std": 0.0049
+        },
+        "22": {
+          "mean": 0.8107,
+          "std": 0.0054
+        },
+        "23": {
+          "mean": 0.8049,
+          "std": 0.0047
+        },
+        "24": {
+          "mean": 0.8024,
+          "std": 0.005
+        },
+        "25": {
+          "mean": 0.8006,
+          "std": 0.0058
+        },
+        "26": {
+          "mean": 0.7976,
+          "std": 0.0062
+        },
+        "27": {
+          "mean": 0.7973,
+          "std": 0.0065
+        },
+        "28": {
+          "mean": 0.7977,
+          "std": 0.0062
+        },
+        "29": {
+          "mean": 0.7902,
+          "std": 0.0045
+        }
+      },
+      "threeway_oracle": {
+        "delta_full": {
+          "mean": 0.8595,
+          "std": 0.0012
+        },
+        "delta_ms_removed": {
+          "mean": 0.4774,
+          "std": 0.0547
+        }
+      },
+      "bootstrap_ci_oracle": {
+        "mean": 0.8815,
+        "ci_low": 0.8466,
+        "ci_high": 0.9117,
+        "B": 1000
+      },
+      "permutation_oracle": {
+        "observed": 0.8604,
+        "null_mean": 0.499,
+        "null_std": 0.0423,
+        "p_value": 0.001,
+        "B": 1000
+      },
+      "per_type_oracle": {
+        "numeric": {
+          "n_pairs": 129,
+          "auroc_mean": 0.8244,
+          "effect_size": 7.4005
+        },
+        "terminology": {
+          "n_pairs": 59,
+          "auroc_mean": 0.8019,
+          "effect_size": 12.1104
+        },
+        "regulation": {
+          "n_pairs": 53,
+          "auroc_mean": 0.8338,
+          "effect_size": 12.9661
+        },
+        "entity": {
+          "n_pairs": 46,
+          "auroc_mean": 0.8911,
+          "effect_size": 12.8888
+        },
+        "causal": {
+          "n_pairs": 57,
+          "auroc_mean": 0.9614,
+          "effect_size": 18.9056
+        }
+      },
+      "runtime_s": 47.5
+    }
+  }
+}

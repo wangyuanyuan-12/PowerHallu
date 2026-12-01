@@ -1,0 +1,212 @@
+{
+  "method": "Delta-Probe (paired difference, group-safe CV)",
+  "purpose": "cross-dataset robustness: rule out dataset-construction artifact",
+  "model": "Qwen2.5-7B",
+  "dataset": "HaluEval dialogue (pminervini/HaluEval)",
+  "n_pairs": 1000,
+  "subsample_seed": 42,
+  "seeds": [
+    42,
+    0,
+    1,
+    7,
+    123
+  ],
+  "n_splits": 5,
+  "b_bootstrap": 1000,
+  "b_permutation": 1000,
+  "layer_results": {
+    "0": {
+      "delta_auroc_mean": 0.8305,
+      "delta_auroc_std": 0.0016,
+      "abs_auroc_mean": 0.7069,
+      "abs_auroc_std": 0.0005
+    },
+    "1": {
+      "delta_auroc_mean": 0.8518,
+      "delta_auroc_std": 0.0009,
+      "abs_auroc_mean": 0.7212,
+      "abs_auroc_std": 0.0008
+    },
+    "2": {
+      "delta_auroc_mean": 0.9006,
+      "delta_auroc_std": 0.001,
+      "abs_auroc_mean": 0.7421,
+      "abs_auroc_std": 0.0007
+    },
+    "3": {
+      "delta_auroc_mean": 0.9243,
+      "delta_auroc_std": 0.0005,
+      "abs_auroc_mean": 0.7642,
+      "abs_auroc_std": 0.0009
+    },
+    "4": {
+      "delta_auroc_mean": 0.9268,
+      "delta_auroc_std": 0.0009,
+      "abs_auroc_mean": 0.7694,
+      "abs_auroc_std": 0.0009
+    },
+    "5": {
+      "delta_auroc_mean": 0.9319,
+      "delta_auroc_std": 0.0006,
+      "abs_auroc_mean": 0.7778,
+      "abs_auroc_std": 0.0007
+    },
+    "6": {
+      "delta_auroc_mean": 0.9393,
+      "delta_auroc_std": 0.0006,
+      "abs_auroc_mean": 0.7864,
+      "abs_auroc_std": 0.0007
+    },
+    "7": {
+      "delta_auroc_mean": 0.9519,
+      "delta_auroc_std": 0.0005,
+      "abs_auroc_mean": 0.7994,
+      "abs_auroc_std": 0.001
+    },
+    "8": {
+      "delta_auroc_mean": 0.9517,
+      "delta_auroc_std": 0.0008,
+      "abs_auroc_mean": 0.7964,
+      "abs_auroc_std": 0.0008
+    },
+    "9": {
+      "delta_auroc_mean": 0.9601,
+      "delta_auroc_std": 0.0005,
+      "abs_auroc_mean": 0.8129,
+      "abs_auroc_std": 0.0007
+    },
+    "10": {
+      "delta_auroc_mean": 0.9575,
+      "delta_auroc_std": 0.0005,
+      "abs_auroc_mean": 0.8087,
+      "abs_auroc_std": 0.0009
+    },
+    "11": {
+      "delta_auroc_mean": 0.9616,
+      "delta_auroc_std": 0.0005,
+      "abs_auroc_mean": 0.8134,
+      "abs_auroc_std": 0.0007
+    },
+    "12": {
+      "delta_auroc_mean": 0.964,
+      "delta_auroc_std": 0.0006,
+      "abs_auroc_mean": 0.8202,
+      "abs_auroc_std": 0.0008
+    },
+    "13": {
+      "delta_auroc_mean": 0.9664,
+      "delta_auroc_std": 0.0005,
+      "abs_auroc_mean": 0.8238,
+      "abs_auroc_std": 0.0006
+    },
+    "14": {
+      "delta_auroc_mean": 0.9571,
+      "delta_auroc_std": 0.0004,
+      "abs_auroc_mean": 0.812,
+      "abs_auroc_std": 0.0006
+    },
+    "15": {
+      "delta_auroc_mean": 0.9686,
+      "delta_auroc_std": 0.0006,
+      "abs_auroc_mean": 0.822,
+      "abs_auroc_std": 0.0008
+    },
+    "16": {
+      "delta_auroc_mean": 0.9693,
+      "delta_auroc_std": 0.0006,
+      "abs_auroc_mean": 0.8268,
+      "abs_auroc_std": 0.0006
+    },
+    "17": {
+      "delta_auroc_mean": 0.969,
+      "delta_auroc_std": 0.0007,
+      "abs_auroc_mean": 0.8276,
+      "abs_auroc_std": 0.0009
+    },
+    "18": {
+      "delta_auroc_mean": 0.9771,
+      "delta_auroc_std": 0.0006,
+      "abs_auroc_mean": 0.838,
+      "abs_auroc_std": 0.0009
+    },
+    "19": {
+      "delta_auroc_mean": 0.9692,
+      "delta_auroc_std": 0.0005,
+      "abs_auroc_mean": 0.8267,
+      "abs_auroc_std": 0.0009
+    },
+    "20": {
+      "delta_auroc_mean": 0.9618,
+      "delta_auroc_std": 0.0004,
+      "abs_auroc_mean": 0.8171,
+      "abs_auroc_std": 0.0008
+    },
+    "21": {
+      "delta_auroc_mean": 0.9605,
+      "delta_auroc_std": 0.0005,
+      "abs_auroc_mean": 0.8097,
+      "abs_auroc_std": 0.0007
+    },
+    "22": {
+      "delta_auroc_mean": 0.9515,
+      "delta_auroc_std": 0.0004,
+      "abs_auroc_mean": 0.7952,
+      "abs_auroc_std": 0.0009
+    },
+    "23": {
+      "delta_auroc_mean": 0.9538,
+      "delta_auroc_std": 0.0007,
+      "abs_auroc_mean": 0.7995,
+      "abs_auroc_std": 0.0009
+    },
+    "24": {
+      "delta_auroc_mean": 0.9515,
+      "delta_auroc_std": 0.0006,
+      "abs_auroc_mean": 0.7975,
+      "abs_auroc_std": 0.0008
+    },
+    "25": {
+      "delta_auroc_mean": 0.9535,
+      "delta_auroc_std": 0.0006,
+      "abs_auroc_mean": 0.7948,
+      "abs_auroc_std": 0.0009
+    },
+    "26": {
+      "delta_auroc_mean": 0.9502,
+      "delta_auroc_std": 0.0007,
+      "abs_auroc_mean": 0.7887,
+      "abs_auroc_std": 0.0006
+    },
+    "27": {
+      "delta_auroc_mean": 0.8241,
+      "delta_auroc_std": 0.0008,
+      "abs_auroc_mean": 0.691,
+      "abs_auroc_std": 0.0004
+    }
+  },
+  "oracle_layer": 18,
+  "oracle_delta_auroc": 0.9771,
+  "threeway": {
+    "full": 0.9769,
+    "ms_removed": 0.2419
+  },
+  "bootstrap_ci": [
+    0.9697,
+    0.985
+  ],
+  "bootstrap_mean_std": [
+    0.9777,
+    0.004
+  ],
+  "permutation_p": 0.001,
+  "permutation_null_mean": 0.4999,
+  "permutation_null_std": 0.0249,
+  "absolute_probe_oracle": 0.838,
+  "reference_reproduction_HE": {
+    "note": "from results_HE.json (StratifiedKFold, full L2-LR, 10k pairs)",
+    "full_L2_LR": 0.9512,
+    "oracle_layer": 18,
+    "mean_shift_removed": 0.5
+  }
+}

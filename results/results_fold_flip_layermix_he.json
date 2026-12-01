@@ -1,0 +1,21 @@
+{
+  "protocol": {
+    "n": 50,
+    "repeats": 10,
+    "top_k": 5,
+    "method": "LayerMix full_probe (absolute)",
+    "note": "paired with PowerHallu n=50 from results_fold_flip_layermix.log"
+  },
+  "PowerHallu_qwen_n50": {
+    "row_auc_mean": 0.2378,
+    "row_auc_std": 0.1034,
+    "grouped_auc_mean": 0.7648,
+    "grouped_auc_std": 0.042
+  },
+  "HaluEval_qwen_n50": {
+    "row_auc_mean": 0.7342,
+    "row_auc_std": 0.0719,
+    "grouped_auc_mean": 0.8936,
+    "grouped_auc_std": 0.0299
+  }
+}

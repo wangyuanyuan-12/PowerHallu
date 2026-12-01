@@ -1,0 +1,37 @@
+{
+  "n_pairs": 344,
+  "protocol": "group-safe 5-fold CV by pair, 5 seeds, surface features only (no LLM hidden states)",
+  "seeds": [
+    42,
+    0,
+    1,
+    7,
+    123
+  ],
+  "length": {
+    "mean_len_correct": 18.162790697674417,
+    "mean_len_hallucinated": 17.450581395348838,
+    "mean_abs_diff": 1.3459302325581395,
+    "frac_hallucinated_longer": 0.21511627906976744,
+    "frac_equal_length": 0.39244186046511625,
+    "auroc_longer_means_hallucinated": 0.45287148458626286
+  },
+  "char_ngram_1_2": {
+    "auroc_mean": 0.5731559395506599,
+    "auroc_std": 0.043105731369092945
+  },
+  "char_ngram_2_3": {
+    "auroc_mean": 0.5691576227770473,
+    "auroc_std": 0.042028404580225276
+  },
+  "digit_count_numeric": {
+    "n_numeric": 129,
+    "mean_digits_correct": 2.550387596899225,
+    "mean_digits_hallucinated": 2.4031007751937983,
+    "auroc_more_digits_means_hallucinated": 0.4730184484105523
+  },
+  "mutation_position": {
+    "mean_relative_position": 0.48869709060666777,
+    "median_relative_position": 0.5
+  }
+}

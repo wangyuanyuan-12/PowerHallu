@@ -1,0 +1,62 @@
+{
+  "dataset": "MedHallu pqa_labeled",
+  "oracle_layer": 13,
+  "length_stats": {
+    "correct_mean_len": 268.4,
+    "hallu_mean_len": 204.0,
+    "hallu_minus_correct_mean": -64.3,
+    "hallu_minus_correct_std": 132.7,
+    "frac_hallu_shorter": 0.748
+  },
+  "length_only_auroc": {
+    "hallu_len_minus_correct": 0.5,
+    "abs_len_diff": 0.5,
+    "hallu_len": 0.5,
+    "correct_len": 0.5
+  },
+  "reproduce_headline": {
+    "delta_auroc_mean": 0.9998,
+    "delta_auroc_std": 0.0
+  },
+  "shuffled_pair_delta": {
+    "0": {
+      "mean": 0.9974,
+      "std": 0.0001
+    },
+    "1": {
+      "mean": 0.9986,
+      "std": 0.0001
+    },
+    "7": {
+      "mean": 0.9987,
+      "std": 0.0
+    }
+  },
+  "shuffled_pair_absolute": {
+    "mean": 0.9826,
+    "std": 0.0002
+  },
+  "length_matched_delta": {
+    "30": {
+      "n_pairs": 219,
+      "mean": 0.9947,
+      "std": 0.0003
+    },
+    "60": {
+      "n_pairs": 383,
+      "mean": 0.9982,
+      "std": 0.0002
+    },
+    "100": {
+      "n_pairs": 565,
+      "mean": 0.9992,
+      "std": 0.0001
+    }
+  },
+  "length_matched_absolute_60": {
+    "n_pairs": 383,
+    "mean": 0.9585,
+    "std": 0.0005
+  },
+  "direction_cosine_qwen_ph_vs_medhallu": -0.0484
+}

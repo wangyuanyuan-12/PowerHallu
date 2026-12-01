@@ -1,0 +1,956 @@
+{
+  "protocol": {
+    "outer_seeds": [
+      42,
+      0,
+      1,
+      7,
+      123
+    ],
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "split_unit": "cache row pair, interleaved correct then hallucinated",
+    "selection": "maximize pooled inner held-out pair accuracy separately per method; ties choose lowest layer",
+    "primary_metric": "hallucinated answer gets higher score; exact ties count as half",
+    "absolute_lr": "L2 logistic regression, train-only feature standardization, subtract logits",
+    "absolute_lr_C": 0.001,
+    "delta": "unit mean of train hallucinated-minus-correct state differences",
+    "orientation_auroc": "per seed AUROC across out-of-fold positive and negated margins; secondary",
+    "bootstrap": "10000 paired resamples of pair IDs after averaging repeats per pair; conditional on fitted predictions",
+    "centroid_control": "asserts the absolute class-centroid direction equals the mean paired delta direction"
+  },
+  "experiments": {
+    "PowerHallu_qwen": {
+      "dataset": "PowerHallu",
+      "model": "qwen",
+      "cache": "cross_hidden_states_v2.npz",
+      "n_pairs": 344,
+      "candidate_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "methods": {
+        "delta": {
+          "pair_accuracy": 0.8546511627906976,
+          "pair_accuracy_per_seed": [
+            0.8459302325581395,
+            0.8633720930232558,
+            0.8546511627906976,
+            0.8575581395348837,
+            0.8517441860465116
+          ],
+          "ties_per_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_orientation_auroc_mean": 0.9279712006489994,
+          "selected_layers_by_seed_and_outer_fold": [
+            [
+              19,
+              18,
+              18,
+              19,
+              18
+            ],
+            [
+              18,
+              18,
+              18,
+              18,
+              18
+            ],
+            [
+              18,
+              20,
+              18,
+              18,
+              18
+            ],
+            [
+              18,
+              18,
+              18,
+              18,
+              19
+            ],
+            [
+              18,
+              18,
+              19,
+              18,
+              18
+            ]
+          ]
+        },
+        "absolute_lr": {
+          "pair_accuracy": 0.8563953488372092,
+          "pair_accuracy_per_seed": [
+            0.8662790697674418,
+            0.8546511627906976,
+            0.8430232558139535,
+            0.8604651162790697,
+            0.8575581395348837
+          ],
+          "ties_per_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_orientation_auroc_mean": 0.9333541779340184,
+          "selected_layers_by_seed_and_outer_fold": [
+            [
+              18,
+              18,
+              18,
+              18,
+              18
+            ],
+            [
+              19,
+              18,
+              18,
+              18,
+              18
+            ],
+            [
+              17,
+              18,
+              21,
+              18,
+              18
+            ],
+            [
+              18,
+              20,
+              18,
+              18,
+              18
+            ],
+            [
+              18,
+              18,
+              23,
+              18,
+              18
+            ]
+          ]
+        }
+      },
+      "accuracy_difference_delta_minus_lr": -0.001744186046511628,
+      "paired_bootstrap_ci95": [
+        -0.02267441860465116,
+        0.01918604651162791
+      ]
+    },
+    "PowerHallu_llama": {
+      "dataset": "PowerHallu",
+      "model": "llama",
+      "cache": "cross_hidden_states_v2.npz",
+      "n_pairs": 344,
+      "candidate_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "methods": {
+        "delta": {
+          "pair_accuracy": 0.5822674418604651,
+          "pair_accuracy_per_seed": [
+            0.5770348837209303,
+            0.5712209302325582,
+            0.5828488372093024,
+            0.6002906976744186,
+            0.5799418604651163
+          ],
+          "ties_per_seed": [
+            95,
+            95,
+            95,
+            95,
+            95
+          ],
+          "paired_orientation_auroc_mean": 0.6196398391022174,
+          "selected_layers_by_seed_and_outer_fold": [
+            [
+              4,
+              11,
+              13,
+              11,
+              2
+            ],
+            [
+              13,
+              9,
+              10,
+              11,
+              2
+            ],
+            [
+              8,
+              13,
+              4,
+              11,
+              3
+            ],
+            [
+              11,
+              8,
+              2,
+              3,
+              13
+            ],
+            [
+              3,
+              11,
+              4,
+              6,
+              12
+            ]
+          ]
+        },
+        "absolute_lr": {
+          "pair_accuracy": 0.5973837209302325,
+          "pair_accuracy_per_seed": [
+            0.5712209302325582,
+            0.5857558139534884,
+            0.6031976744186046,
+            0.6206395348837209,
+            0.6061046511627907
+          ],
+          "ties_per_seed": [
+            95,
+            95,
+            95,
+            95,
+            95
+          ],
+          "paired_orientation_auroc_mean": 0.6524988169280692,
+          "selected_layers_by_seed_and_outer_fold": [
+            [
+              9,
+              12,
+              13,
+              13,
+              2
+            ],
+            [
+              8,
+              9,
+              10,
+              14,
+              9
+            ],
+            [
+              9,
+              5,
+              13,
+              10,
+              5
+            ],
+            [
+              17,
+              10,
+              13,
+              9,
+              14
+            ],
+            [
+              13,
+              13,
+              14,
+              9,
+              13
+            ]
+          ]
+        }
+      },
+      "accuracy_difference_delta_minus_lr": -0.01511627906976744,
+      "paired_bootstrap_ci95": [
+        -0.05116279069767441,
+        0.022093023255813953
+      ]
+    },
+    "PowerHallu_mistral": {
+      "dataset": "PowerHallu",
+      "model": "mistral",
+      "cache": "cross_hidden_states_v2.npz",
+      "n_pairs": 344,
+      "candidate_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "methods": {
+        "delta": {
+          "pair_accuracy": 0.736046511627907,
+          "pair_accuracy_per_seed": [
+            0.7267441860465116,
+            0.752906976744186,
+            0.7151162790697675,
+            0.7558139534883721,
+            0.7296511627906976
+          ],
+          "ties_per_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_orientation_auroc_mean": 0.8214068415359653,
+          "selected_layers_by_seed_and_outer_fold": [
+            [
+              14,
+              15,
+              10,
+              11,
+              10
+            ],
+            [
+              14,
+              14,
+              11,
+              13,
+              12
+            ],
+            [
+              14,
+              13,
+              30,
+              14,
+              11
+            ],
+            [
+              11,
+              14,
+              15,
+              14,
+              13
+            ],
+            [
+              15,
+              15,
+              12,
+              14,
+              10
+            ]
+          ]
+        },
+        "absolute_lr": {
+          "pair_accuracy": 0.75,
+          "pair_accuracy_per_seed": [
+            0.7587209302325582,
+            0.7354651162790697,
+            0.752906976744186,
+            0.752906976744186,
+            0.75
+          ],
+          "ties_per_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_orientation_auroc_mean": 0.8439088696592754,
+          "selected_layers_by_seed_and_outer_fold": [
+            [
+              12,
+              17,
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              11,
+              10,
+              11,
+              17
+            ],
+            [
+              16,
+              16,
+              14,
+              15,
+              16
+            ],
+            [
+              16,
+              14,
+              16,
+              13,
+              11
+            ],
+            [
+              16,
+              13,
+              16,
+              12,
+              14
+            ]
+          ]
+        }
+      },
+      "accuracy_difference_delta_minus_lr": -0.013953488372093023,
+      "paired_bootstrap_ci95": [
+        -0.03837209302325582,
+        0.011046511627906977
+      ]
+    },
+    "PowerHallu_internlm2": {
+      "dataset": "PowerHallu",
+      "model": "internlm2",
+      "cache": "cross_hidden_states_v2.npz",
+      "n_pairs": 344,
+      "candidate_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "methods": {
+        "delta": {
+          "pair_accuracy": 0.5517441860465117,
+          "pair_accuracy_per_seed": [
+            0.5523255813953488,
+            0.5406976744186046,
+            0.561046511627907,
+            0.5552325581395349,
+            0.5494186046511628
+          ],
+          "ties_per_seed": [
+            92,
+            92,
+            92,
+            92,
+            92
+          ],
+          "paired_orientation_auroc_mean": 0.572229921579232,
+          "selected_layers_by_seed_and_outer_fold": [
+            [
+              11,
+              0,
+              11,
+              10,
+              11
+            ],
+            [
+              18,
+              11,
+              12,
+              11,
+              30
+            ],
+            [
+              9,
+              11,
+              12,
+              11,
+              11
+            ],
+            [
+              11,
+              9,
+              13,
+              12,
+              11
+            ],
+            [
+              10,
+              10,
+              11,
+              14,
+              8
+            ]
+          ]
+        },
+        "absolute_lr": {
+          "pair_accuracy": 0.5529069767441861,
+          "pair_accuracy_per_seed": [
+            0.5552325581395349,
+            0.563953488372093,
+            0.5726744186046512,
+            0.5290697674418605,
+            0.5436046511627907
+          ],
+          "ties_per_seed": [
+            92,
+            92,
+            92,
+            92,
+            92
+          ],
+          "paired_orientation_auroc_mean": 0.5652261357490536,
+          "selected_layers_by_seed_and_outer_fold": [
+            [
+              17,
+              15,
+              30,
+              5,
+              8
+            ],
+            [
+              27,
+              9,
+              18,
+              5,
+              30
+            ],
+            [
+              17,
+              6,
+              14,
+              20,
+              8
+            ],
+            [
+              20,
+              16,
+              15,
+              24,
+              7
+            ],
+            [
+              22,
+              7,
+              11,
+              6,
+              21
+            ]
+          ]
+        }
+      },
+      "accuracy_difference_delta_minus_lr": -0.001162790697674417,
+      "paired_bootstrap_ci95": [
+        -0.040697674418604654,
+        0.0377906976744186
+      ]
+    },
+    "PowerHallu_deepseek": {
+      "dataset": "PowerHallu",
+      "model": "deepseek",
+      "cache": "cross_hidden_states_v2.npz",
+      "n_pairs": 344,
+      "candidate_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "methods": {
+        "delta": {
+          "pair_accuracy": 0.7587209302325582,
+          "pair_accuracy_per_seed": [
+            0.75,
+            0.7703488372093024,
+            0.75,
+            0.7703488372093024,
+            0.752906976744186
+          ],
+          "ties_per_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_orientation_auroc_mean": 0.8494980394808003,
+          "selected_layers_by_seed_and_outer_fold": [
+            [
+              11,
+              16,
+              11,
+              17,
+              13
+            ],
+            [
+              16,
+              11,
+              17,
+              16,
+              16
+            ],
+            [
+              16,
+              13,
+              16,
+              13,
+              17
+            ],
+            [
+              17,
+              16,
+              17,
+              17,
+              16
+            ],
+            [
+              17,
+              17,
+              13,
+              16,
+              13
+            ]
+          ]
+        },
+        "absolute_lr": {
+          "pair_accuracy": 0.7593023255813953,
+          "pair_accuracy_per_seed": [
+            0.7761627906976745,
+            0.752906976744186,
+            0.75,
+            0.7645348837209303,
+            0.752906976744186
+          ],
+          "ties_per_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_orientation_auroc_mean": 0.851419686316928,
+          "selected_layers_by_seed_and_outer_fold": [
+            [
+              13,
+              17,
+              10,
+              13,
+              13
+            ],
+            [
+              13,
+              15,
+              13,
+              17,
+              15
+            ],
+            [
+              15,
+              14,
+              13,
+              14,
+              9
+            ],
+            [
+              15,
+              18,
+              16,
+              16,
+              15
+            ],
+            [
+              16,
+              13,
+              24,
+              16,
+              15
+            ]
+          ]
+        }
+      },
+      "accuracy_difference_delta_minus_lr": -0.0005813953488372092,
+      "paired_bootstrap_ci95": [
+        -0.025000000000000005,
+        0.023837209302325583
+      ]
+    },
+    "HaluEval_qwen": {
+      "dataset": "HaluEval",
+      "model": "qwen",
+      "cache": "cache_HaluEval_hidden.npz",
+      "n_pairs": 1000,
+      "candidate_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "methods": {
+        "delta": {
+          "pair_accuracy": 0.9262,
+          "pair_accuracy_per_seed": [
+            0.927,
+            0.924,
+            0.928,
+            0.928,
+            0.924
+          ],
+          "ties_per_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_orientation_auroc_mean": 0.9774025999999999,
+          "selected_layers_by_seed_and_outer_fold": [
+            [
+              18,
+              18,
+              18,
+              18,
+              18
+            ],
+            [
+              18,
+              18,
+              18,
+              18,
+              18
+            ],
+            [
+              18,
+              18,
+              18,
+              18,
+              18
+            ],
+            [
+              18,
+              18,
+              18,
+              18,
+              18
+            ],
+            [
+              18,
+              18,
+              18,
+              18,
+              18
+            ]
+          ]
+        },
+        "absolute_lr": {
+          "pair_accuracy": 0.9658,
+          "pair_accuracy_per_seed": [
+            0.965,
+            0.968,
+            0.97,
+            0.968,
+            0.958
+          ],
+          "ties_per_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_orientation_auroc_mean": 0.9956837999999999,
+          "selected_layers_by_seed_and_outer_fold": [
+            [
+              23,
+              18,
+              18,
+              18,
+              18
+            ],
+            [
+              18,
+              18,
+              20,
+              18,
+              18
+            ],
+            [
+              18,
+              18,
+              18,
+              18,
+              18
+            ],
+            [
+              19,
+              18,
+              18,
+              18,
+              18
+            ],
+            [
+              21,
+              18,
+              18,
+              18,
+              26
+            ]
+          ]
+        }
+      },
+      "accuracy_difference_delta_minus_lr": -0.039599999999999996,
+      "paired_bootstrap_ci95": [
+        -0.054400000000000004,
+        -0.0254
+      ]
+    }
+  }
+}

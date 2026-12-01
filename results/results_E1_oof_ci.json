@@ -1,0 +1,154 @@
+{
+  "experiment": "E1 add-on: OOF-score bootstrap over pairs (no re-training)",
+  "n_pairs": 344,
+  "B": 2000,
+  "seed": 42,
+  "inner_repeats": 3,
+  "models": {
+    "qwen": {
+      "full_name": "Qwen2.5-7B",
+      "oracle_layer": 18,
+      "fixed_oracle_layer_oof": {
+        "point": 0.9289,
+        "ci_low": 0.9009,
+        "ci_high": 0.9531,
+        "boot_mean": 0.9288,
+        "boot_std": 0.0132,
+        "B": 2000
+      },
+      "nested_R3_oof": {
+        "point": 0.9289,
+        "ci_low": 0.9009,
+        "ci_high": 0.9531,
+        "boot_mean": 0.9288,
+        "boot_std": 0.0132,
+        "B": 2000
+      },
+      "nested_R3_meanfold_auroc_seed42": 0.9282,
+      "nested_R3_selected_layers_seed42": [
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "runtime_s": 12.9
+    },
+    "llama": {
+      "full_name": "Llama-3.1-8B",
+      "oracle_layer": 11,
+      "fixed_oracle_layer_oof": {
+        "point": 0.6529,
+        "ci_low": 0.5966,
+        "ci_high": 0.7085,
+        "boot_mean": 0.6532,
+        "boot_std": 0.0287,
+        "B": 2000
+      },
+      "nested_R3_oof": {
+        "point": 0.6529,
+        "ci_low": 0.5966,
+        "ci_high": 0.7085,
+        "boot_mean": 0.6532,
+        "boot_std": 0.0287,
+        "B": 2000
+      },
+      "nested_R3_meanfold_auroc_seed42": 0.6563,
+      "nested_R3_selected_layers_seed42": [
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "runtime_s": 14.2
+    },
+    "mistral": {
+      "full_name": "Mistral-7B-v0.1",
+      "oracle_layer": 14,
+      "fixed_oracle_layer_oof": {
+        "point": 0.8465,
+        "ci_low": 0.8039,
+        "ci_high": 0.883,
+        "boot_mean": 0.8466,
+        "boot_std": 0.0204,
+        "B": 2000
+      },
+      "nested_R3_oof": {
+        "point": 0.8376,
+        "ci_low": 0.793,
+        "ci_high": 0.8764,
+        "boot_mean": 0.8378,
+        "boot_std": 0.021,
+        "B": 2000
+      },
+      "nested_R3_meanfold_auroc_seed42": 0.8376,
+      "nested_R3_selected_layers_seed42": [
+        16,
+        14,
+        14,
+        14,
+        14
+      ],
+      "runtime_s": 14.5
+    },
+    "internlm2": {
+      "full_name": "InternLM2-7B",
+      "oracle_layer": 11,
+      "fixed_oracle_layer_oof": {
+        "point": 0.597,
+        "ci_low": 0.5346,
+        "ci_high": 0.6522,
+        "boot_mean": 0.5963,
+        "boot_std": 0.0301,
+        "B": 2000
+      },
+      "nested_R3_oof": {
+        "point": 0.6029,
+        "ci_low": 0.5422,
+        "ci_high": 0.6587,
+        "boot_mean": 0.6024,
+        "boot_std": 0.03,
+        "B": 2000
+      },
+      "nested_R3_meanfold_auroc_seed42": 0.6075,
+      "nested_R3_selected_layers_seed42": [
+        11,
+        11,
+        11,
+        10,
+        11
+      ],
+      "runtime_s": 13.8
+    },
+    "deepseek": {
+      "full_name": "DeepSeek-LLM-7B",
+      "oracle_layer": 15,
+      "fixed_oracle_layer_oof": {
+        "point": 0.8577,
+        "ci_low": 0.82,
+        "ci_high": 0.8939,
+        "boot_mean": 0.8579,
+        "boot_std": 0.019,
+        "B": 2000
+      },
+      "nested_R3_oof": {
+        "point": 0.8514,
+        "ci_low": 0.8131,
+        "ci_high": 0.8877,
+        "boot_mean": 0.8515,
+        "boot_std": 0.0192,
+        "B": 2000
+      },
+      "nested_R3_meanfold_auroc_seed42": 0.8518,
+      "nested_R3_selected_layers_seed42": [
+        17,
+        14,
+        15,
+        15,
+        17
+      ],
+      "runtime_s": 14.5
+    }
+  }
+}

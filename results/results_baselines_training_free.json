@@ -1,0 +1,70 @@
+{
+  "model": "Qwen2.5-7B",
+  "k_samples": 5,
+  "gen": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "max_new_tokens": 96
+  },
+  "b_bootstrap": 1000,
+  "datasets": {
+    "powerhallu": {
+      "perplexity(mean logprob)": {
+        "auroc": 0.5998,
+        "ci95": [
+          0.5842,
+          0.6162
+        ],
+        "paired_winrate": 0.8023,
+        "paired_tie_rate": 0.0
+      },
+      "entropy(-mean)": {
+        "auroc": 0.5345,
+        "ci95": [
+          0.5258,
+          0.5454
+        ],
+        "paired_winrate": 0.6919,
+        "paired_tie_rate": 0.0
+      },
+      "selfcheck_sampling(token-F1)": {
+        "auroc": 0.558,
+        "ci95": [
+          0.5436,
+          0.5755
+        ],
+        "paired_winrate": 0.5174,
+        "paired_tie_rate": 0.25
+      }
+    },
+    "halueval": {
+      "perplexity(mean logprob)": {
+        "auroc": 0.3383,
+        "ci95": [
+          0.3171,
+          0.3595
+        ],
+        "paired_winrate": 0.341,
+        "paired_tie_rate": 0.0
+      },
+      "entropy(-mean)": {
+        "auroc": 0.4102,
+        "ci95": [
+          0.3913,
+          0.4277
+        ],
+        "paired_winrate": 0.414,
+        "paired_tie_rate": 0.001
+      },
+      "selfcheck_sampling(token-F1)": {
+        "auroc": 0.3828,
+        "ci95": [
+          0.3637,
+          0.4027
+        ],
+        "paired_winrate": 0.333,
+        "paired_tie_rate": 0.086
+      }
+    }
+  }
+}

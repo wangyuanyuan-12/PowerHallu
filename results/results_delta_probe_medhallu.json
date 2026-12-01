@@ -1,0 +1,251 @@
+{
+  "method": "Delta-Probe (paired difference, group-safe CV)",
+  "purpose": "medical-domain cross-domain validation (third domain)",
+  "model": "Qwen2.5-7B",
+  "dataset": "MedHallu pqa_labeled (UTAustin-AIHealth/MedHallu), human-annotated",
+  "n_pairs": 1000,
+  "seeds": [
+    42,
+    0,
+    1,
+    7,
+    123
+  ],
+  "n_splits": 5,
+  "b_bootstrap": 1000,
+  "b_permutation": 1000,
+  "max_length": 384,
+  "template": "Question: {q}\\nAnswer: {answer}",
+  "layer_results": {
+    "0": {
+      "delta_auroc_mean": 0.9335,
+      "delta_auroc_std": 0.0009,
+      "abs_auroc_mean": 0.8178,
+      "abs_auroc_std": 0.001
+    },
+    "1": {
+      "delta_auroc_mean": 0.9484,
+      "delta_auroc_std": 0.0004,
+      "abs_auroc_mean": 0.838,
+      "abs_auroc_std": 0.0004
+    },
+    "2": {
+      "delta_auroc_mean": 0.9718,
+      "delta_auroc_std": 0.0003,
+      "abs_auroc_mean": 0.8711,
+      "abs_auroc_std": 0.0004
+    },
+    "3": {
+      "delta_auroc_mean": 0.9935,
+      "delta_auroc_std": 0.0001,
+      "abs_auroc_mean": 0.929,
+      "abs_auroc_std": 0.0003
+    },
+    "4": {
+      "delta_auroc_mean": 0.9967,
+      "delta_auroc_std": 0.0002,
+      "abs_auroc_mean": 0.9434,
+      "abs_auroc_std": 0.0003
+    },
+    "5": {
+      "delta_auroc_mean": 0.9983,
+      "delta_auroc_std": 0.0,
+      "abs_auroc_mean": 0.9615,
+      "abs_auroc_std": 0.0002
+    },
+    "6": {
+      "delta_auroc_mean": 0.9979,
+      "delta_auroc_std": 0.0001,
+      "abs_auroc_mean": 0.9573,
+      "abs_auroc_std": 0.0002
+    },
+    "7": {
+      "delta_auroc_mean": 0.9996,
+      "delta_auroc_std": 0.0,
+      "abs_auroc_mean": 0.9806,
+      "abs_auroc_std": 0.0002
+    },
+    "8": {
+      "delta_auroc_mean": 0.9997,
+      "delta_auroc_std": 0.0,
+      "abs_auroc_mean": 0.9807,
+      "abs_auroc_std": 0.0002
+    },
+    "9": {
+      "delta_auroc_mean": 0.9996,
+      "delta_auroc_std": 0.0,
+      "abs_auroc_mean": 0.9812,
+      "abs_auroc_std": 0.0002
+    },
+    "10": {
+      "delta_auroc_mean": 0.9996,
+      "delta_auroc_std": 0.0,
+      "abs_auroc_mean": 0.9817,
+      "abs_auroc_std": 0.0002
+    },
+    "11": {
+      "delta_auroc_mean": 0.9997,
+      "delta_auroc_std": 0.0,
+      "abs_auroc_mean": 0.9833,
+      "abs_auroc_std": 0.0002
+    },
+    "12": {
+      "delta_auroc_mean": 0.9997,
+      "delta_auroc_std": 0.0001,
+      "abs_auroc_mean": 0.9833,
+      "abs_auroc_std": 0.0001
+    },
+    "13": {
+      "delta_auroc_mean": 0.9998,
+      "delta_auroc_std": 0.0,
+      "abs_auroc_mean": 0.9826,
+      "abs_auroc_std": 0.0002
+    },
+    "14": {
+      "delta_auroc_mean": 0.9994,
+      "delta_auroc_std": 0.0001,
+      "abs_auroc_mean": 0.9799,
+      "abs_auroc_std": 0.0001
+    },
+    "15": {
+      "delta_auroc_mean": 0.9995,
+      "delta_auroc_std": 0.0001,
+      "abs_auroc_mean": 0.9808,
+      "abs_auroc_std": 0.0002
+    },
+    "16": {
+      "delta_auroc_mean": 0.9994,
+      "delta_auroc_std": 0.0001,
+      "abs_auroc_mean": 0.9801,
+      "abs_auroc_std": 0.0001
+    },
+    "17": {
+      "delta_auroc_mean": 0.9993,
+      "delta_auroc_std": 0.0001,
+      "abs_auroc_mean": 0.9799,
+      "abs_auroc_std": 0.0002
+    },
+    "18": {
+      "delta_auroc_mean": 0.9993,
+      "delta_auroc_std": 0.0001,
+      "abs_auroc_mean": 0.9802,
+      "abs_auroc_std": 0.0002
+    },
+    "19": {
+      "delta_auroc_mean": 0.9989,
+      "delta_auroc_std": 0.0001,
+      "abs_auroc_mean": 0.9754,
+      "abs_auroc_std": 0.0002
+    },
+    "20": {
+      "delta_auroc_mean": 0.9987,
+      "delta_auroc_std": 0.0001,
+      "abs_auroc_mean": 0.9736,
+      "abs_auroc_std": 0.0001
+    },
+    "21": {
+      "delta_auroc_mean": 0.9987,
+      "delta_auroc_std": 0.0001,
+      "abs_auroc_mean": 0.9726,
+      "abs_auroc_std": 0.0002
+    },
+    "22": {
+      "delta_auroc_mean": 0.9987,
+      "delta_auroc_std": 0.0,
+      "abs_auroc_mean": 0.9698,
+      "abs_auroc_std": 0.0002
+    },
+    "23": {
+      "delta_auroc_mean": 0.9986,
+      "delta_auroc_std": 0.0,
+      "abs_auroc_mean": 0.9663,
+      "abs_auroc_std": 0.0001
+    },
+    "24": {
+      "delta_auroc_mean": 0.9985,
+      "delta_auroc_std": 0.0,
+      "abs_auroc_mean": 0.9649,
+      "abs_auroc_std": 0.0001
+    },
+    "25": {
+      "delta_auroc_mean": 0.9984,
+      "delta_auroc_std": 0.0001,
+      "abs_auroc_mean": 0.9627,
+      "abs_auroc_std": 0.0002
+    },
+    "26": {
+      "delta_auroc_mean": 0.9982,
+      "delta_auroc_std": 0.0001,
+      "abs_auroc_mean": 0.9587,
+      "abs_auroc_std": 0.0002
+    },
+    "27": {
+      "delta_auroc_mean": 0.9924,
+      "delta_auroc_std": 0.0002,
+      "abs_auroc_mean": 0.9111,
+      "abs_auroc_std": 0.0002
+    }
+  },
+  "oracle_layer": 13,
+  "oracle_delta_auroc": 0.9998,
+  "threeway": {
+    "full": 0.9997,
+    "ms_removed": 0.2229
+  },
+  "bootstrap_ci": [
+    0.9994,
+    0.9999
+  ],
+  "bootstrap_mean_std": [
+    0.9997,
+    0.0001
+  ],
+  "permutation_p": 0.001,
+  "permutation_null_mean": 0.4994,
+  "permutation_null_std": 0.026,
+  "absolute_probe_oracle": 0.9826,
+  "stratified_by_difficulty": {
+    "easy": {
+      "n_pairs": 274,
+      "delta_auroc_mean": 0.9994,
+      "delta_auroc_std": 0.0002
+    },
+    "medium": {
+      "n_pairs": 318,
+      "delta_auroc_mean": 0.9999,
+      "delta_auroc_std": 0.0001
+    },
+    "hard": {
+      "n_pairs": 408,
+      "delta_auroc_mean": 0.9998,
+      "delta_auroc_std": 0.0001
+    }
+  },
+  "stratified_by_category": {
+    "Incomplete Information": {
+      "n_pairs": 212,
+      "delta_auroc_mean": 0.9996,
+      "delta_auroc_std": 0.0002
+    },
+    "Mechanism and Pathway Misattribution": {
+      "n_pairs": 33,
+      "delta_auroc_mean": 1.0,
+      "delta_auroc_std": 0.0
+    },
+    "Methodological and Evidence Fabrication": {
+      "n_pairs": 3,
+      "note": "too few pairs, not interpretable"
+    },
+    "Misinterpretation of #Question#": {
+      "n_pairs": 752,
+      "delta_auroc_mean": 0.9997,
+      "delta_auroc_std": 0.0001
+    }
+  },
+  "cross_domain_reference": {
+    "PowerHallu_delta_auroc": 0.9278,
+    "PowerHallu_oracle_layer": 18,
+    "HaluEval_delta_auroc": 0.9771,
+    "note": "same model Qwen2.5-7B, identical protocol"
+  }
+}

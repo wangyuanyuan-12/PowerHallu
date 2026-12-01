@@ -1,0 +1,1387 @@
+{
+  "experiment": "E4 length and surface-feature audit for the paired-difference probe",
+  "data": "powerhallu_full344.jsonl",
+  "cache": "cross_hidden_states_v2.npz",
+  "n_pairs": 344,
+  "template": "问题：{q}\\n回答：{a}",
+  "max_length_at_extraction": 256,
+  "seeds": [
+    42,
+    0,
+    1,
+    7,
+    123
+  ],
+  "n_splits": 5,
+  "surface_features": [
+    "tok_len",
+    "char_len",
+    "n_digits",
+    "digit_ratio",
+    "n_latin",
+    "cjk_ratio"
+  ],
+  "surface_feature_space": "per-pair differences f(h) - f(c), probed with the delta_probe.py protocol",
+  "models": {
+    "qwen": {
+      "full_name": "Qwen2.5-7B",
+      "oracle_layer": 18,
+      "oracle_auroc": 0.9278,
+      "n_layers": 28,
+      "A_lengths": {
+        "tokenizer": {
+          "tokenizer": "Qwen2.5-7B",
+          "vocab": 151665,
+          "truncated": 0
+        },
+        "total_tokens_mean": 32.31976744186046,
+        "tokens_correct": {
+          "mean": 32.59,
+          "median": 31.0,
+          "p90": 43.0
+        },
+        "tokens_hallu": {
+          "mean": 32.05,
+          "median": 31.0,
+          "p90": 42.69999999999999
+        },
+        "chars_correct_mean": 18.16,
+        "chars_hallu_mean": 17.45,
+        "share_equal_tokens": 0.366,
+        "share_abs_dtoken_eq1": 0.392,
+        "share_abs_dtoken_ge2": 0.241,
+        "share_hallu_longer": 0.227,
+        "share_correct_longer": 0.407,
+        "per_type": {
+          "numeric": {
+            "n": 129,
+            "mean_tok_correct": 35.38,
+            "mean_tok_hallu": 35.15,
+            "share_equal_tokens": 0.171,
+            "share_hallu_longer": 0.341
+          },
+          "terminology": {
+            "n": 59,
+            "mean_tok_correct": 28.15,
+            "mean_tok_hallu": 27.19,
+            "share_equal_tokens": 0.441,
+            "share_hallu_longer": 0.119
+          },
+          "regulation": {
+            "n": 53,
+            "mean_tok_correct": 36.7,
+            "mean_tok_hallu": 36.89,
+            "share_equal_tokens": 0.906,
+            "share_hallu_longer": 0.075
+          },
+          "entity": {
+            "n": 46,
+            "mean_tok_correct": 28.15,
+            "mean_tok_hallu": 27.46,
+            "share_equal_tokens": 0.217,
+            "share_hallu_longer": 0.326
+          },
+          "causal": {
+            "n": 57,
+            "mean_tok_correct": 30.61,
+            "mean_tok_hallu": 29.3,
+            "share_equal_tokens": 0.351,
+            "share_hallu_longer": 0.14
+          }
+        }
+      },
+      "B_surface_baselines": {
+        "single_features": {
+          "tok_len": {
+            "pairwise_acc_signed": 0.4099,
+            "pairwise_acc_informed": 0.5901,
+            "centroid_auroc_5seed": 0.6475
+          },
+          "char_len": {
+            "pairwise_acc_signed": 0.4113,
+            "pairwise_acc_informed": 0.5887,
+            "centroid_auroc_5seed": 0.6483
+          },
+          "n_digits": {
+            "pairwise_acc_signed": 0.468,
+            "pairwise_acc_informed": 0.532,
+            "centroid_auroc_5seed": 0.5513
+          },
+          "digit_ratio": {
+            "pairwise_acc_signed": 0.4608,
+            "pairwise_acc_informed": 0.5392,
+            "centroid_auroc_5seed": 0.56
+          },
+          "n_latin": {
+            "pairwise_acc_signed": 0.4985,
+            "pairwise_acc_informed": 0.5015,
+            "centroid_auroc_5seed": 0.4961
+          },
+          "cjk_ratio": {
+            "pairwise_acc_signed": 0.4797,
+            "pairwise_acc_informed": 0.5203,
+            "centroid_auroc_5seed": 0.4874
+          }
+        },
+        "all_features_centroid_5seed": 0.6513,
+        "all_features_logreg_5seed": 0.6252,
+        "reading": "signed = 'larger value means hallucinated' fixed before looking; informed = better of the two orientations"
+      },
+      "C_strata_at_oracle_layer": {
+        "note": "scores are outer out-of-fold projections of the full-data CV; AUROC computed within each stratum",
+        "tercile_cutpoints_mean_tokens": [
+          28.0,
+          34.33
+        ],
+        "dtoken_eq0": {
+          "n_pairs": 126,
+          "auroc_mean": 0.8945,
+          "auroc_std": 0.0017
+        },
+        "dtoken_abs1": {
+          "n_pairs": 135,
+          "auroc_mean": 0.9196,
+          "auroc_std": 0.0009
+        },
+        "dtoken_abs_ge2": {
+          "n_pairs": 83,
+          "auroc_mean": 0.9777,
+          "auroc_std": 0.0015
+        },
+        "len_tertile_1_short": {
+          "n_pairs": 116,
+          "auroc_mean": 0.9696,
+          "auroc_std": 0.0009
+        },
+        "len_tertile_2": {
+          "n_pairs": 113,
+          "auroc_mean": 0.9327,
+          "auroc_std": 0.002
+        },
+        "len_tertile_3_long": {
+          "n_pairs": 115,
+          "auroc_mean": 0.8655,
+          "auroc_std": 0.0003
+        },
+        "type_numeric": {
+          "n_pairs": 129,
+          "auroc_mean": 0.8564,
+          "auroc_std": 0.0022
+        },
+        "type_terminology": {
+          "n_pairs": 59,
+          "auroc_mean": 0.9652,
+          "auroc_std": 0.0016
+        },
+        "type_regulation": {
+          "n_pairs": 53,
+          "auroc_mean": 0.8561,
+          "auroc_std": 0.0023
+        },
+        "type_entity": {
+          "n_pairs": 46,
+          "auroc_mean": 0.9747,
+          "auroc_std": 0.0007
+        },
+        "type_causal": {
+          "n_pairs": 57,
+          "auroc_mean": 0.9978,
+          "auroc_std": 0.0
+        },
+        "type_numeric__dtoken_eq0": {
+          "n_pairs": 22,
+          "auroc_mean": 0.8058,
+          "auroc_std": 0.0069
+        },
+        "type_terminology__dtoken_eq0": {
+          "n_pairs": 26,
+          "auroc_mean": 0.8935,
+          "auroc_std": 0.0084
+        },
+        "type_regulation__dtoken_eq0": {
+          "n_pairs": 48,
+          "auroc_mean": 0.8748,
+          "auroc_std": 0.0027
+        },
+        "type_entity__dtoken_eq0": {
+          "n_pairs": 10,
+          "auroc_mean": 0.99,
+          "auroc_std": 0.0
+        },
+        "type_causal__dtoken_eq0": {
+          "n_pairs": 20,
+          "auroc_mean": 1.0,
+          "auroc_std": 0.0
+        },
+        "type_numeric__dtoken_ne0": {
+          "n_pairs": 107,
+          "auroc_mean": 0.8699,
+          "auroc_std": 0.0032
+        },
+        "type_terminology__dtoken_ne0": {
+          "n_pairs": 33,
+          "auroc_mean": 1.0,
+          "auroc_std": 0.0
+        },
+        "type_regulation__dtoken_ne0": {
+          "n_pairs": 5,
+          "auroc_mean": 0.8,
+          "auroc_std": 0.0
+        },
+        "type_entity__dtoken_ne0": {
+          "n_pairs": 36,
+          "auroc_mean": 0.9767,
+          "auroc_std": 0.0008
+        },
+        "type_causal__dtoken_ne0": {
+          "n_pairs": 37,
+          "auroc_mean": 0.9978,
+          "auroc_std": 0.0
+        },
+        "all": {
+          "n_pairs": 344,
+          "auroc_mean": 0.9289,
+          "auroc_std": 0.0007
+        },
+        "spearman_abs_score_vs_abs_dtoken": {
+          "defined": true,
+          "mean_rho": 0.3001,
+          "per_seed": [
+            0.2969,
+            0.3018,
+            0.2961,
+            0.3021,
+            0.3038
+          ]
+        }
+      },
+      "D_length_adjusted_centroid": {
+        "note": "direction = training centroid minus the part explained by the AVERAGE length difference through within-sample slopes (all fitted on training pairs). This is the direction the probe would estimate if hallucinated and correct answers did not differ in average length.",
+        "regressors": [
+          "dToken = nTok(h) - nTok(c)",
+          "|dToken|",
+          "log(1 + nTok(correct))"
+        ],
+        "raw_auroc_mean": 0.9278,
+        "adjusted_dir_raw_delta_auroc_mean": 0.9281,
+        "adjusted_dir_raw_delta_auroc_std": 0.0017,
+        "adjusted_dir_partialled_delta_auroc_mean": 0.92,
+        "adjusted_dir_partialled_delta_auroc_std": 0.0028,
+        "length_geometry_full_data": {
+          "mean_dToken": -0.5349,
+          "centroid_fraction_from_mean_length_difference": 0.1044,
+          "cos_centroid_vs_slope": [
+            0.4782,
+            0.4859,
+            0.8599
+          ],
+          "cos_centroid_vs_mean_length_contribution": 0.4782,
+          "delta_variance_explained_by_length": 0.0446
+        },
+        "trained_and_tested_on_equal_token_pairs": {
+          "n_pairs": 126,
+          "auroc_mean": 0.8863,
+          "auroc_std": 0.008
+        }
+      },
+      "E_length_transfer": {
+        "median_cut_mean_tokens": 31.0,
+        "n_short": 175,
+        "n_long": 169,
+        "train_short_test_long": 0.8759,
+        "train_long_test_short": 0.9608,
+        "within_short_5seed": 0.9571,
+        "within_long_5seed": 0.8972
+      },
+      "runtime_s": 12.9
+    },
+    "llama": {
+      "full_name": "Llama-3.1-8B",
+      "oracle_layer": 11,
+      "oracle_auroc": 0.6474,
+      "n_layers": 32,
+      "A_lengths": {
+        "tokenizer": {
+          "tokenizer": "Llama-3.1-8B",
+          "vocab": 128256,
+          "truncated": 0
+        },
+        "total_tokens_mean": 38.15406976744186,
+        "tokens_correct": {
+          "mean": 38.47,
+          "median": 38.0,
+          "p90": 48.0
+        },
+        "tokens_hallu": {
+          "mean": 37.84,
+          "median": 37.0,
+          "p90": 48.0
+        },
+        "chars_correct_mean": 18.16,
+        "chars_hallu_mean": 17.45,
+        "share_equal_tokens": 0.561,
+        "share_abs_dtoken_eq1": 0.163,
+        "share_abs_dtoken_ge2": 0.276,
+        "share_hallu_longer": 0.148,
+        "share_correct_longer": 0.291,
+        "per_type": {
+          "numeric": {
+            "n": 129,
+            "mean_tok_correct": 40.74,
+            "mean_tok_hallu": 40.6,
+            "share_equal_tokens": 0.744,
+            "share_hallu_longer": 0.085
+          },
+          "terminology": {
+            "n": 59,
+            "mean_tok_correct": 36.15,
+            "mean_tok_hallu": 35.08,
+            "share_equal_tokens": 0.254,
+            "share_hallu_longer": 0.237
+          },
+          "regulation": {
+            "n": 53,
+            "mean_tok_correct": 37.51,
+            "mean_tok_hallu": 37.62,
+            "share_equal_tokens": 0.887,
+            "share_hallu_longer": 0.075
+          },
+          "entity": {
+            "n": 46,
+            "mean_tok_correct": 33.17,
+            "mean_tok_hallu": 32.35,
+            "share_equal_tokens": 0.391,
+            "share_hallu_longer": 0.283
+          },
+          "causal": {
+            "n": 57,
+            "mean_tok_correct": 40.88,
+            "mean_tok_hallu": 39.09,
+            "share_equal_tokens": 0.298,
+            "share_hallu_longer": 0.158
+          }
+        }
+      },
+      "B_surface_baselines": {
+        "single_features": {
+          "tok_len": {
+            "pairwise_acc_signed": 0.4288,
+            "pairwise_acc_informed": 0.5712,
+            "centroid_auroc_5seed": 0.6271
+          },
+          "char_len": {
+            "pairwise_acc_signed": 0.4113,
+            "pairwise_acc_informed": 0.5887,
+            "centroid_auroc_5seed": 0.6483
+          },
+          "n_digits": {
+            "pairwise_acc_signed": 0.468,
+            "pairwise_acc_informed": 0.532,
+            "centroid_auroc_5seed": 0.5513
+          },
+          "digit_ratio": {
+            "pairwise_acc_signed": 0.4608,
+            "pairwise_acc_informed": 0.5392,
+            "centroid_auroc_5seed": 0.56
+          },
+          "n_latin": {
+            "pairwise_acc_signed": 0.4985,
+            "pairwise_acc_informed": 0.5015,
+            "centroid_auroc_5seed": 0.4961
+          },
+          "cjk_ratio": {
+            "pairwise_acc_signed": 0.4797,
+            "pairwise_acc_informed": 0.5203,
+            "centroid_auroc_5seed": 0.4874
+          }
+        },
+        "all_features_centroid_5seed": 0.6427,
+        "all_features_logreg_5seed": 0.6107,
+        "reading": "signed = 'larger value means hallucinated' fixed before looking; informed = better of the two orientations"
+      },
+      "C_strata_at_oracle_layer": {
+        "note": "scores are outer out-of-fold projections of the full-data CV; AUROC computed within each stratum",
+        "tercile_cutpoints_mean_tokens": [
+          35.0,
+          40.0
+        ],
+        "dtoken_eq0": {
+          "n_pairs": 193,
+          "auroc_mean": 0.6036,
+          "auroc_std": 0.0154
+        },
+        "dtoken_abs1": {
+          "n_pairs": 56,
+          "auroc_mean": 0.5909,
+          "auroc_std": 0.0265
+        },
+        "dtoken_abs_ge2": {
+          "n_pairs": 95,
+          "auroc_mean": 0.7349,
+          "auroc_std": 0.0125
+        },
+        "len_tertile_1_short": {
+          "n_pairs": 132,
+          "auroc_mean": 0.6105,
+          "auroc_std": 0.0398
+        },
+        "len_tertile_2": {
+          "n_pairs": 98,
+          "auroc_mean": 0.6825,
+          "auroc_std": 0.0069
+        },
+        "len_tertile_3_long": {
+          "n_pairs": 114,
+          "auroc_mean": 0.6499,
+          "auroc_std": 0.0091
+        },
+        "type_numeric": {
+          "n_pairs": 129,
+          "auroc_mean": 0.6505,
+          "auroc_std": 0.0213
+        },
+        "type_terminology": {
+          "n_pairs": 59,
+          "auroc_mean": 0.5639,
+          "auroc_std": 0.0353
+        },
+        "type_regulation": {
+          "n_pairs": 53,
+          "auroc_mean": 0.6313,
+          "auroc_std": 0.0321
+        },
+        "type_entity": {
+          "n_pairs": 46,
+          "auroc_mean": 0.5636,
+          "auroc_std": 0.0286
+        },
+        "type_causal": {
+          "n_pairs": 57,
+          "auroc_mean": 0.8063,
+          "auroc_std": 0.0173
+        },
+        "type_numeric__dtoken_eq0": {
+          "n_pairs": 96,
+          "auroc_mean": 0.6084,
+          "auroc_std": 0.0173
+        },
+        "type_terminology__dtoken_eq0": {
+          "n_pairs": 15,
+          "auroc_mean": 0.6716,
+          "auroc_std": 0.0104
+        },
+        "type_regulation__dtoken_eq0": {
+          "n_pairs": 47,
+          "auroc_mean": 0.6198,
+          "auroc_std": 0.0385
+        },
+        "type_entity__dtoken_eq0": {
+          "n_pairs": 18,
+          "auroc_mean": 0.4929,
+          "auroc_std": 0.052
+        },
+        "type_causal__dtoken_eq0": {
+          "n_pairs": 17,
+          "auroc_mean": 0.6111,
+          "auroc_std": 0.041
+        },
+        "type_numeric__dtoken_ne0": {
+          "n_pairs": 33,
+          "auroc_mean": 0.7536,
+          "auroc_std": 0.0223
+        },
+        "type_terminology__dtoken_ne0": {
+          "n_pairs": 44,
+          "auroc_mean": 0.5552,
+          "auroc_std": 0.0337
+        },
+        "type_regulation__dtoken_ne0": {
+          "n_pairs": 6,
+          "auroc_mean": 0.7222,
+          "auroc_std": 0.1111
+        },
+        "type_entity__dtoken_ne0": {
+          "n_pairs": 28,
+          "auroc_mean": 0.5842,
+          "auroc_std": 0.018
+        },
+        "type_causal__dtoken_ne0": {
+          "n_pairs": 40,
+          "auroc_mean": 0.8365,
+          "auroc_std": 0.0122
+        },
+        "all": {
+          "n_pairs": 344,
+          "auroc_mean": 0.6463,
+          "auroc_std": 0.0171
+        },
+        "spearman_abs_score_vs_abs_dtoken": {
+          "defined": true,
+          "mean_rho": 0.7636,
+          "per_seed": [
+            0.7725,
+            0.7567,
+            0.7535,
+            0.7683,
+            0.7668
+          ]
+        }
+      },
+      "D_length_adjusted_centroid": {
+        "note": "direction = training centroid minus the part explained by the AVERAGE length difference through within-sample slopes (all fitted on training pairs). This is the direction the probe would estimate if hallucinated and correct answers did not differ in average length.",
+        "regressors": [
+          "dToken = nTok(h) - nTok(c)",
+          "|dToken|",
+          "log(1 + nTok(correct))"
+        ],
+        "raw_auroc_mean": 0.6474,
+        "adjusted_dir_raw_delta_auroc_mean": 0.5874,
+        "adjusted_dir_raw_delta_auroc_std": 0.0165,
+        "adjusted_dir_partialled_delta_auroc_mean": 0.6752,
+        "adjusted_dir_partialled_delta_auroc_std": 0.0142,
+        "length_geometry_full_data": {
+          "mean_dToken": -0.6221,
+          "centroid_fraction_from_mean_length_difference": 0.2617,
+          "cos_centroid_vs_slope": [
+            0.3716,
+            0.1644,
+            0.0356
+          ],
+          "cos_centroid_vs_mean_length_contribution": 0.3716,
+          "delta_variance_explained_by_length": 0.0243
+        },
+        "trained_and_tested_on_equal_token_pairs": {
+          "n_pairs": 193,
+          "auroc_mean": 0.5218,
+          "auroc_std": 0.0173
+        }
+      },
+      "E_length_transfer": {
+        "median_cut_mean_tokens": 37.75,
+        "n_short": 172,
+        "n_long": 172,
+        "train_short_test_long": 0.62,
+        "train_long_test_short": 0.5855,
+        "within_short_5seed": 0.6377,
+        "within_long_5seed": 0.6494
+      },
+      "runtime_s": 10.4
+    },
+    "mistral": {
+      "full_name": "Mistral-7B-v0.1",
+      "oracle_layer": 14,
+      "oracle_auroc": 0.8473,
+      "n_layers": 32,
+      "A_lengths": {
+        "tokenizer": {
+          "tokenizer": "Mistral-7B-v0.1",
+          "vocab": 32000,
+          "truncated": 0
+        },
+        "total_tokens_mean": 51.19476744186046,
+        "tokens_correct": {
+          "mean": 51.64,
+          "median": 51.0,
+          "p90": 64.0
+        },
+        "tokens_hallu": {
+          "mean": 50.75,
+          "median": 50.0,
+          "p90": 63.69999999999999
+        },
+        "chars_correct_mean": 18.16,
+        "chars_hallu_mean": 17.45,
+        "share_equal_tokens": 0.317,
+        "share_abs_dtoken_eq1": 0.323,
+        "share_abs_dtoken_ge2": 0.36,
+        "share_hallu_longer": 0.25,
+        "share_correct_longer": 0.433,
+        "per_type": {
+          "numeric": {
+            "n": 129,
+            "mean_tok_correct": 53.22,
+            "mean_tok_hallu": 52.94,
+            "share_equal_tokens": 0.171,
+            "share_hallu_longer": 0.341
+          },
+          "terminology": {
+            "n": 59,
+            "mean_tok_correct": 49.12,
+            "mean_tok_hallu": 47.49,
+            "share_equal_tokens": 0.271,
+            "share_hallu_longer": 0.237
+          },
+          "regulation": {
+            "n": 53,
+            "mean_tok_correct": 52.74,
+            "mean_tok_hallu": 53.0,
+            "share_equal_tokens": 0.906,
+            "share_hallu_longer": 0.075
+          },
+          "entity": {
+            "n": 46,
+            "mean_tok_correct": 45.39,
+            "mean_tok_hallu": 44.28,
+            "share_equal_tokens": 0.196,
+            "share_hallu_longer": 0.348
+          },
+          "causal": {
+            "n": 57,
+            "mean_tok_correct": 54.7,
+            "mean_tok_hallu": 52.28,
+            "share_equal_tokens": 0.246,
+            "share_hallu_longer": 0.14
+          }
+        }
+      },
+      "B_surface_baselines": {
+        "single_features": {
+          "tok_len": {
+            "pairwise_acc_signed": 0.4084,
+            "pairwise_acc_informed": 0.5916,
+            "centroid_auroc_5seed": 0.6509
+          },
+          "char_len": {
+            "pairwise_acc_signed": 0.4113,
+            "pairwise_acc_informed": 0.5887,
+            "centroid_auroc_5seed": 0.6483
+          },
+          "n_digits": {
+            "pairwise_acc_signed": 0.468,
+            "pairwise_acc_informed": 0.532,
+            "centroid_auroc_5seed": 0.5513
+          },
+          "digit_ratio": {
+            "pairwise_acc_signed": 0.4608,
+            "pairwise_acc_informed": 0.5392,
+            "centroid_auroc_5seed": 0.56
+          },
+          "n_latin": {
+            "pairwise_acc_signed": 0.4985,
+            "pairwise_acc_informed": 0.5015,
+            "centroid_auroc_5seed": 0.4961
+          },
+          "cjk_ratio": {
+            "pairwise_acc_signed": 0.4797,
+            "pairwise_acc_informed": 0.5203,
+            "centroid_auroc_5seed": 0.4874
+          }
+        },
+        "all_features_centroid_5seed": 0.6511,
+        "all_features_logreg_5seed": 0.6094,
+        "reading": "signed = 'larger value means hallucinated' fixed before looking; informed = better of the two orientations"
+      },
+      "C_strata_at_oracle_layer": {
+        "note": "scores are outer out-of-fold projections of the full-data CV; AUROC computed within each stratum",
+        "tercile_cutpoints_mean_tokens": [
+          46.5,
+          54.0
+        ],
+        "dtoken_eq0": {
+          "n_pairs": 109,
+          "auroc_mean": 0.804,
+          "auroc_std": 0.0034
+        },
+        "dtoken_abs1": {
+          "n_pairs": 111,
+          "auroc_mean": 0.7711,
+          "auroc_std": 0.0064
+        },
+        "dtoken_abs_ge2": {
+          "n_pairs": 124,
+          "auroc_mean": 0.9277,
+          "auroc_std": 0.0015
+        },
+        "len_tertile_1_short": {
+          "n_pairs": 120,
+          "auroc_mean": 0.8719,
+          "auroc_std": 0.0031
+        },
+        "len_tertile_2": {
+          "n_pairs": 113,
+          "auroc_mean": 0.8868,
+          "auroc_std": 0.0044
+        },
+        "len_tertile_3_long": {
+          "n_pairs": 111,
+          "auroc_mean": 0.7671,
+          "auroc_std": 0.0033
+        },
+        "type_numeric": {
+          "n_pairs": 129,
+          "auroc_mean": 0.7834,
+          "auroc_std": 0.006
+        },
+        "type_terminology": {
+          "n_pairs": 59,
+          "auroc_mean": 0.8352,
+          "auroc_std": 0.0129
+        },
+        "type_regulation": {
+          "n_pairs": 53,
+          "auroc_mean": 0.8541,
+          "auroc_std": 0.0079
+        },
+        "type_entity": {
+          "n_pairs": 46,
+          "auroc_mean": 0.8151,
+          "auroc_std": 0.009
+        },
+        "type_causal": {
+          "n_pairs": 57,
+          "auroc_mean": 0.972,
+          "auroc_std": 0.0015
+        },
+        "type_numeric__dtoken_eq0": {
+          "n_pairs": 22,
+          "auroc_mean": 0.8942,
+          "auroc_std": 0.0278
+        },
+        "type_terminology__dtoken_eq0": {
+          "n_pairs": 16,
+          "auroc_mean": 0.7047,
+          "auroc_std": 0.0227
+        },
+        "type_regulation__dtoken_eq0": {
+          "n_pairs": 48,
+          "auroc_mean": 0.8601,
+          "auroc_std": 0.0044
+        },
+        "type_entity__dtoken_eq0": {
+          "n_pairs": 9,
+          "auroc_mean": 0.7012,
+          "auroc_std": 0.0458
+        },
+        "type_causal__dtoken_eq0": {
+          "n_pairs": 14,
+          "auroc_mean": 0.8561,
+          "auroc_std": 0.0104
+        },
+        "type_numeric__dtoken_ne0": {
+          "n_pairs": 107,
+          "auroc_mean": 0.7621,
+          "auroc_std": 0.0089
+        },
+        "type_terminology__dtoken_ne0": {
+          "n_pairs": 43,
+          "auroc_mean": 0.8757,
+          "auroc_std": 0.0093
+        },
+        "type_regulation__dtoken_ne0": {
+          "n_pairs": 5,
+          "auroc_mean": 0.912,
+          "auroc_std": 0.0392
+        },
+        "type_entity__dtoken_ne0": {
+          "n_pairs": 37,
+          "auroc_mean": 0.8348,
+          "auroc_std": 0.007
+        },
+        "type_causal__dtoken_ne0": {
+          "n_pairs": 43,
+          "auroc_mean": 0.9944,
+          "auroc_std": 0.0011
+        },
+        "all": {
+          "n_pairs": 344,
+          "auroc_mean": 0.8475,
+          "auroc_std": 0.0019
+        },
+        "spearman_abs_score_vs_abs_dtoken": {
+          "defined": true,
+          "mean_rho": 0.3071,
+          "per_seed": [
+            0.3022,
+            0.2941,
+            0.3238,
+            0.2967,
+            0.3185
+          ]
+        }
+      },
+      "D_length_adjusted_centroid": {
+        "note": "direction = training centroid minus the part explained by the AVERAGE length difference through within-sample slopes (all fitted on training pairs). This is the direction the probe would estimate if hallucinated and correct answers did not differ in average length.",
+        "regressors": [
+          "dToken = nTok(h) - nTok(c)",
+          "|dToken|",
+          "log(1 + nTok(correct))"
+        ],
+        "raw_auroc_mean": 0.8473,
+        "adjusted_dir_raw_delta_auroc_mean": 0.8187,
+        "adjusted_dir_raw_delta_auroc_std": 0.0011,
+        "adjusted_dir_partialled_delta_auroc_mean": 0.8154,
+        "adjusted_dir_partialled_delta_auroc_std": 0.0028,
+        "length_geometry_full_data": {
+          "mean_dToken": -0.8953,
+          "centroid_fraction_from_mean_length_difference": 0.0664,
+          "cos_centroid_vs_slope": [
+            0.1475,
+            0.4165,
+            0.3048
+          ],
+          "cos_centroid_vs_mean_length_contribution": 0.1475,
+          "delta_variance_explained_by_length": 0.0275
+        },
+        "trained_and_tested_on_equal_token_pairs": {
+          "n_pairs": 109,
+          "auroc_mean": 0.7983,
+          "auroc_std": 0.0099
+        }
+      },
+      "E_length_transfer": {
+        "median_cut_mean_tokens": 50.5,
+        "n_short": 175,
+        "n_long": 169,
+        "train_short_test_long": 0.814,
+        "train_long_test_short": 0.8662,
+        "within_short_5seed": 0.8555,
+        "within_long_5seed": 0.7895
+      },
+      "runtime_s": 7.8
+    },
+    "internlm2": {
+      "full_name": "InternLM2-7B",
+      "oracle_layer": 11,
+      "oracle_auroc": 0.6057,
+      "n_layers": 32,
+      "A_lengths": {
+        "tokenizer": {
+          "tokenizer": "InternLM2-7B",
+          "vocab": 92544,
+          "truncated": 0
+        },
+        "total_tokens_mean": 30.651162790697676,
+        "tokens_correct": {
+          "mean": 30.89,
+          "median": 30.0,
+          "p90": 38.0
+        },
+        "tokens_hallu": {
+          "mean": 30.41,
+          "median": 30.0,
+          "p90": 38.0
+        },
+        "chars_correct_mean": 18.16,
+        "chars_hallu_mean": 17.45,
+        "share_equal_tokens": 0.584,
+        "share_abs_dtoken_eq1": 0.192,
+        "share_abs_dtoken_ge2": 0.224,
+        "share_hallu_longer": 0.128,
+        "share_correct_longer": 0.288,
+        "per_type": {
+          "numeric": {
+            "n": 129,
+            "mean_tok_correct": 32.59,
+            "mean_tok_hallu": 32.47,
+            "share_equal_tokens": 0.713,
+            "share_hallu_longer": 0.101
+          },
+          "terminology": {
+            "n": 59,
+            "mean_tok_correct": 28.46,
+            "mean_tok_hallu": 27.61,
+            "share_equal_tokens": 0.322,
+            "share_hallu_longer": 0.203
+          },
+          "regulation": {
+            "n": 53,
+            "mean_tok_correct": 32.11,
+            "mean_tok_hallu": 32.23,
+            "share_equal_tokens": 0.943,
+            "share_hallu_longer": 0.057
+          },
+          "entity": {
+            "n": 46,
+            "mean_tok_correct": 27.15,
+            "mean_tok_hallu": 26.52,
+            "share_equal_tokens": 0.348,
+            "share_hallu_longer": 0.261
+          },
+          "causal": {
+            "n": 57,
+            "mean_tok_correct": 31.46,
+            "mean_tok_hallu": 30.11,
+            "share_equal_tokens": 0.421,
+            "share_hallu_longer": 0.07
+          }
+        }
+      },
+      "B_surface_baselines": {
+        "single_features": {
+          "tok_len": {
+            "pairwise_acc_signed": 0.4201,
+            "pairwise_acc_informed": 0.5799,
+            "centroid_auroc_5seed": 0.6382
+          },
+          "char_len": {
+            "pairwise_acc_signed": 0.4113,
+            "pairwise_acc_informed": 0.5887,
+            "centroid_auroc_5seed": 0.6483
+          },
+          "n_digits": {
+            "pairwise_acc_signed": 0.468,
+            "pairwise_acc_informed": 0.532,
+            "centroid_auroc_5seed": 0.5513
+          },
+          "digit_ratio": {
+            "pairwise_acc_signed": 0.4608,
+            "pairwise_acc_informed": 0.5392,
+            "centroid_auroc_5seed": 0.56
+          },
+          "n_latin": {
+            "pairwise_acc_signed": 0.4985,
+            "pairwise_acc_informed": 0.5015,
+            "centroid_auroc_5seed": 0.4961
+          },
+          "cjk_ratio": {
+            "pairwise_acc_signed": 0.4797,
+            "pairwise_acc_informed": 0.5203,
+            "centroid_auroc_5seed": 0.4874
+          }
+        },
+        "all_features_centroid_5seed": 0.6476,
+        "all_features_logreg_5seed": 0.6429,
+        "reading": "signed = 'larger value means hallucinated' fixed before looking; informed = better of the two orientations"
+      },
+      "C_strata_at_oracle_layer": {
+        "note": "scores are outer out-of-fold projections of the full-data CV; AUROC computed within each stratum",
+        "tercile_cutpoints_mean_tokens": [
+          28.0,
+          32.0
+        ],
+        "dtoken_eq0": {
+          "n_pairs": 201,
+          "auroc_mean": 0.6001,
+          "auroc_std": 0.0058
+        },
+        "dtoken_abs1": {
+          "n_pairs": 66,
+          "auroc_mean": 0.5138,
+          "auroc_std": 0.0323
+        },
+        "dtoken_abs_ge2": {
+          "n_pairs": 77,
+          "auroc_mean": 0.6659,
+          "auroc_std": 0.0182
+        },
+        "len_tertile_1_short": {
+          "n_pairs": 124,
+          "auroc_mean": 0.6202,
+          "auroc_std": 0.0131
+        },
+        "len_tertile_2": {
+          "n_pairs": 111,
+          "auroc_mean": 0.6388,
+          "auroc_std": 0.0211
+        },
+        "len_tertile_3_long": {
+          "n_pairs": 109,
+          "auroc_mean": 0.5326,
+          "auroc_std": 0.0198
+        },
+        "type_numeric": {
+          "n_pairs": 129,
+          "auroc_mean": 0.5631,
+          "auroc_std": 0.0087
+        },
+        "type_terminology": {
+          "n_pairs": 59,
+          "auroc_mean": 0.6663,
+          "auroc_std": 0.0163
+        },
+        "type_regulation": {
+          "n_pairs": 53,
+          "auroc_mean": 0.5698,
+          "auroc_std": 0.0184
+        },
+        "type_entity": {
+          "n_pairs": 46,
+          "auroc_mean": 0.5204,
+          "auroc_std": 0.0391
+        },
+        "type_causal": {
+          "n_pairs": 57,
+          "auroc_mean": 0.688,
+          "auroc_std": 0.0469
+        },
+        "type_numeric__dtoken_eq0": {
+          "n_pairs": 92,
+          "auroc_mean": 0.5761,
+          "auroc_std": 0.0153
+        },
+        "type_terminology__dtoken_eq0": {
+          "n_pairs": 19,
+          "auroc_mean": 0.6191,
+          "auroc_std": 0.0126
+        },
+        "type_regulation__dtoken_eq0": {
+          "n_pairs": 50,
+          "auroc_mean": 0.5782,
+          "auroc_std": 0.0107
+        },
+        "type_entity__dtoken_eq0": {
+          "n_pairs": 16,
+          "auroc_mean": 0.5633,
+          "auroc_std": 0.0063
+        },
+        "type_causal__dtoken_eq0": {
+          "n_pairs": 24,
+          "auroc_mean": 0.7132,
+          "auroc_std": 0.0591
+        },
+        "type_numeric__dtoken_ne0": {
+          "n_pairs": 37,
+          "auroc_mean": 0.5398,
+          "auroc_std": 0.0314
+        },
+        "type_terminology__dtoken_ne0": {
+          "n_pairs": 40,
+          "auroc_mean": 0.6697,
+          "auroc_std": 0.0274
+        },
+        "type_regulation__dtoken_ne0": {
+          "n_pairs": 3,
+          "auroc_mean": 0.6,
+          "auroc_std": 0.0544
+        },
+        "type_entity__dtoken_ne0": {
+          "n_pairs": 30,
+          "auroc_mean": 0.4873,
+          "auroc_std": 0.0523
+        },
+        "type_causal__dtoken_ne0": {
+          "n_pairs": 33,
+          "auroc_mean": 0.6702,
+          "auroc_std": 0.0532
+        },
+        "all": {
+          "n_pairs": 344,
+          "auroc_mean": 0.6043,
+          "auroc_std": 0.0141
+        },
+        "spearman_abs_score_vs_abs_dtoken": {
+          "defined": true,
+          "mean_rho": 0.7417,
+          "per_seed": [
+            0.7566,
+            0.7572,
+            0.7284,
+            0.7346,
+            0.7315
+          ]
+        }
+      },
+      "D_length_adjusted_centroid": {
+        "note": "direction = training centroid minus the part explained by the AVERAGE length difference through within-sample slopes (all fitted on training pairs). This is the direction the probe would estimate if hallucinated and correct answers did not differ in average length.",
+        "regressors": [
+          "dToken = nTok(h) - nTok(c)",
+          "|dToken|",
+          "log(1 + nTok(correct))"
+        ],
+        "raw_auroc_mean": 0.6057,
+        "adjusted_dir_raw_delta_auroc_mean": 0.5963,
+        "adjusted_dir_raw_delta_auroc_std": 0.0066,
+        "adjusted_dir_partialled_delta_auroc_mean": 0.644,
+        "adjusted_dir_partialled_delta_auroc_std": 0.006,
+        "length_geometry_full_data": {
+          "mean_dToken": -0.4826,
+          "centroid_fraction_from_mean_length_difference": -1.1347,
+          "cos_centroid_vs_slope": [
+            0.97,
+            0.9853,
+            0.9861
+          ],
+          "cos_centroid_vs_mean_length_contribution": 0.97,
+          "delta_variance_explained_by_length": 0.0415
+        },
+        "trained_and_tested_on_equal_token_pairs": {
+          "n_pairs": 201,
+          "auroc_mean": 0.6496,
+          "auroc_std": 0.0123
+        }
+      },
+      "E_length_transfer": {
+        "median_cut_mean_tokens": 30.5,
+        "n_short": 181,
+        "n_long": 163,
+        "train_short_test_long": 0.5269,
+        "train_long_test_short": 0.5678,
+        "within_short_5seed": 0.6489,
+        "within_long_5seed": 0.5749
+      },
+      "runtime_s": 8.4
+    },
+    "deepseek": {
+      "full_name": "DeepSeek-LLM-7B",
+      "oracle_layer": 15,
+      "oracle_auroc": 0.8595,
+      "n_layers": 30,
+      "A_lengths": {
+        "tokenizer": {
+          "tokenizer": "DeepSeek-LLM-7B",
+          "vocab": 100015,
+          "truncated": 0
+        },
+        "total_tokens_mean": 34.395348837209305,
+        "tokens_correct": {
+          "mean": 34.65,
+          "median": 34.0,
+          "p90": 45.0
+        },
+        "tokens_hallu": {
+          "mean": 34.14,
+          "median": 33.0,
+          "p90": 45.0
+        },
+        "chars_correct_mean": 18.16,
+        "chars_hallu_mean": 17.45,
+        "share_equal_tokens": 0.349,
+        "share_abs_dtoken_eq1": 0.416,
+        "share_abs_dtoken_ge2": 0.235,
+        "share_hallu_longer": 0.244,
+        "share_correct_longer": 0.407,
+        "per_type": {
+          "numeric": {
+            "n": 129,
+            "mean_tok_correct": 37.33,
+            "mean_tok_hallu": 37.1,
+            "share_equal_tokens": 0.178,
+            "share_hallu_longer": 0.341
+          },
+          "terminology": {
+            "n": 59,
+            "mean_tok_correct": 30.02,
+            "mean_tok_hallu": 29.1,
+            "share_equal_tokens": 0.254,
+            "share_hallu_longer": 0.203
+          },
+          "regulation": {
+            "n": 53,
+            "mean_tok_correct": 38.94,
+            "mean_tok_hallu": 39.21,
+            "share_equal_tokens": 0.906,
+            "share_hallu_longer": 0.075
+          },
+          "entity": {
+            "n": 46,
+            "mean_tok_correct": 29.96,
+            "mean_tok_hallu": 29.43,
+            "share_equal_tokens": 0.326,
+            "share_hallu_longer": 0.348
+          },
+          "causal": {
+            "n": 57,
+            "mean_tok_correct": 33.19,
+            "mean_tok_hallu": 31.72,
+            "share_equal_tokens": 0.333,
+            "share_hallu_longer": 0.14
+          }
+        }
+      },
+      "B_surface_baselines": {
+        "single_features": {
+          "tok_len": {
+            "pairwise_acc_signed": 0.4186,
+            "pairwise_acc_informed": 0.5814,
+            "centroid_auroc_5seed": 0.6397
+          },
+          "char_len": {
+            "pairwise_acc_signed": 0.4113,
+            "pairwise_acc_informed": 0.5887,
+            "centroid_auroc_5seed": 0.6483
+          },
+          "n_digits": {
+            "pairwise_acc_signed": 0.468,
+            "pairwise_acc_informed": 0.532,
+            "centroid_auroc_5seed": 0.5513
+          },
+          "digit_ratio": {
+            "pairwise_acc_signed": 0.4608,
+            "pairwise_acc_informed": 0.5392,
+            "centroid_auroc_5seed": 0.56
+          },
+          "n_latin": {
+            "pairwise_acc_signed": 0.4985,
+            "pairwise_acc_informed": 0.5015,
+            "centroid_auroc_5seed": 0.4961
+          },
+          "cjk_ratio": {
+            "pairwise_acc_signed": 0.4797,
+            "pairwise_acc_informed": 0.5203,
+            "centroid_auroc_5seed": 0.4874
+          }
+        },
+        "all_features_centroid_5seed": 0.6477,
+        "all_features_logreg_5seed": 0.6269,
+        "reading": "signed = 'larger value means hallucinated' fixed before looking; informed = better of the two orientations"
+      },
+      "C_strata_at_oracle_layer": {
+        "note": "scores are outer out-of-fold projections of the full-data CV; AUROC computed within each stratum",
+        "tercile_cutpoints_mean_tokens": [
+          30.0,
+          36.5
+        ],
+        "dtoken_eq0": {
+          "n_pairs": 120,
+          "auroc_mean": 0.8369,
+          "auroc_std": 0.0032
+        },
+        "dtoken_abs1": {
+          "n_pairs": 143,
+          "auroc_mean": 0.808,
+          "auroc_std": 0.0062
+        },
+        "dtoken_abs_ge2": {
+          "n_pairs": 81,
+          "auroc_mean": 0.9487,
+          "auroc_std": 0.001
+        },
+        "len_tertile_1_short": {
+          "n_pairs": 116,
+          "auroc_mean": 0.9269,
+          "auroc_std": 0.0025
+        },
+        "len_tertile_2": {
+          "n_pairs": 114,
+          "auroc_mean": 0.8392,
+          "auroc_std": 0.0023
+        },
+        "len_tertile_3_long": {
+          "n_pairs": 114,
+          "auroc_mean": 0.7863,
+          "auroc_std": 0.0032
+        },
+        "type_numeric": {
+          "n_pairs": 129,
+          "auroc_mean": 0.7728,
+          "auroc_std": 0.0052
+        },
+        "type_terminology": {
+          "n_pairs": 59,
+          "auroc_mean": 0.8792,
+          "auroc_std": 0.0088
+        },
+        "type_regulation": {
+          "n_pairs": 53,
+          "auroc_mean": 0.8423,
+          "auroc_std": 0.0035
+        },
+        "type_entity": {
+          "n_pairs": 46,
+          "auroc_mean": 0.877,
+          "auroc_std": 0.0074
+        },
+        "type_causal": {
+          "n_pairs": 57,
+          "auroc_mean": 0.9805,
+          "auroc_std": 0.0012
+        },
+        "type_numeric__dtoken_eq0": {
+          "n_pairs": 23,
+          "auroc_mean": 0.8446,
+          "auroc_std": 0.0109
+        },
+        "type_terminology__dtoken_eq0": {
+          "n_pairs": 15,
+          "auroc_mean": 0.7333,
+          "auroc_std": 0.0089
+        },
+        "type_regulation__dtoken_eq0": {
+          "n_pairs": 48,
+          "auroc_mean": 0.8549,
+          "auroc_std": 0.0044
+        },
+        "type_entity__dtoken_eq0": {
+          "n_pairs": 15,
+          "auroc_mean": 0.7316,
+          "auroc_std": 0.0221
+        },
+        "type_causal__dtoken_eq0": {
+          "n_pairs": 19,
+          "auroc_mean": 0.9141,
+          "auroc_std": 0.0066
+        },
+        "type_numeric__dtoken_ne0": {
+          "n_pairs": 106,
+          "auroc_mean": 0.7582,
+          "auroc_std": 0.0057
+        },
+        "type_terminology__dtoken_ne0": {
+          "n_pairs": 44,
+          "auroc_mean": 0.907,
+          "auroc_std": 0.011
+        },
+        "type_regulation__dtoken_ne0": {
+          "n_pairs": 5,
+          "auroc_mean": 0.768,
+          "auroc_std": 0.0392
+        },
+        "type_entity__dtoken_ne0": {
+          "n_pairs": 31,
+          "auroc_mean": 0.929,
+          "auroc_std": 0.003
+        },
+        "type_causal__dtoken_ne0": {
+          "n_pairs": 38,
+          "auroc_mean": 0.9942,
+          "auroc_std": 0.001
+        },
+        "all": {
+          "n_pairs": 344,
+          "auroc_mean": 0.8582,
+          "auroc_std": 0.0014
+        },
+        "spearman_abs_score_vs_abs_dtoken": {
+          "defined": true,
+          "mean_rho": 0.2644,
+          "per_seed": [
+            0.2571,
+            0.2606,
+            0.2714,
+            0.2664,
+            0.2666
+          ]
+        }
+      },
+      "D_length_adjusted_centroid": {
+        "note": "direction = training centroid minus the part explained by the AVERAGE length difference through within-sample slopes (all fitted on training pairs). This is the direction the probe would estimate if hallucinated and correct answers did not differ in average length.",
+        "regressors": [
+          "dToken = nTok(h) - nTok(c)",
+          "|dToken|",
+          "log(1 + nTok(correct))"
+        ],
+        "raw_auroc_mean": 0.8595,
+        "adjusted_dir_raw_delta_auroc_mean": 0.8538,
+        "adjusted_dir_raw_delta_auroc_std": 0.0021,
+        "adjusted_dir_partialled_delta_auroc_mean": 0.8657,
+        "adjusted_dir_partialled_delta_auroc_std": 0.0014,
+        "length_geometry_full_data": {
+          "mean_dToken": -0.5174,
+          "centroid_fraction_from_mean_length_difference": 0.1036,
+          "cos_centroid_vs_slope": [
+            0.3448,
+            0.3928,
+            0.7377
+          ],
+          "cos_centroid_vs_mean_length_contribution": 0.3448,
+          "delta_variance_explained_by_length": 0.0323
+        },
+        "trained_and_tested_on_equal_token_pairs": {
+          "n_pairs": 120,
+          "auroc_mean": 0.8212,
+          "auroc_std": 0.0068
+        }
+      },
+      "E_length_transfer": {
+        "median_cut_mean_tokens": 33.5,
+        "n_short": 181,
+        "n_long": 163,
+        "train_short_test_long": 0.7317,
+        "train_long_test_short": 0.879,
+        "within_short_5seed": 0.9144,
+        "within_long_5seed": 0.7979
+      },
+      "runtime_s": 7.8
+    }
+  }
+}
